@@ -1,7 +1,7 @@
 // Envío del formulario de acceso a /recursos.
-// Pega aquí la URL del webhook de GoHighLevel. Mientras esté vacío no se envía nada
-// (se avisa en consola) y el acceso se desbloquea igualmente.
-export const FORM_ENDPOINT = '';
+// Función propia (api/recursos.js) que crea el contacto en GoHighLevel con la API.
+// Si falla o está vacío, se avisa en consola y el acceso se desbloquea igualmente.
+export const FORM_ENDPOINT = '/api/recursos';
 
 export const ORIGEN = 'redes';
 export const ACCESS_KEY = 'medelite_recursos_acceso';
