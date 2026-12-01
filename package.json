@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build:landings",
+    "build": "vite build && npm run build:landings && npm run build:demos",
+    "build:demos": "node scripts/copiar-demos.mjs",
     "build:landings": "vite build -c vite.landing.config.js && vite build -c vite.landing.config.js --ssr src/landing/entry-server.jsx && node scripts/prerender.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"

@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/demo-peluquerias", "destination": "/demo-peluquerias/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/aviso-legal", "destination": "/index.html" },
@@ -37,6 +40,10 @@
     },
     {
       "source": "/prompt-clientes/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/demo-peluquerias/",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
