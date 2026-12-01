@@ -1,0 +1,7 @@
+{
+  "name": "demo-peluqueria-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "imagenes": "node procesar-imagenes.mjs" },
+  "dependencies": { "sharp": "^0.33.5" }
+}

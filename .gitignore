@@ -4,3 +4,7 @@ dist
 .DS_Store
 .claude/
 .ssr-landing
+
+# Demo peluquería: originales de fotos (fuera de git) y dependencias de las herramientas
+demos/peluqueria/originales/
+demos/peluqueria/tools/node_modules/
