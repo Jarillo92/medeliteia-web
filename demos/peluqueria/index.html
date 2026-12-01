@@ -326,7 +326,12 @@ footer .nombre{font:italic 500 2rem/1.1 var(--serif)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li a{display:inline-block;padding:3px 0;color:var(--ciruela);text-decoration:none}
 footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
-.redes{display:flex;justify-content:inherit;gap:20px;margin-top:12px!important}
+.redes{display:flex;justify-content:inherit;gap:8px;margin-top:12px!important}
+.cita .accion .redes{justify-content:center;margin-top:0!important}
+.redes a{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ciruela);text-decoration:none;transition:color .2s,transform .16s ease-out}
+.redes a:hover{color:var(--frambuesa-osc);text-decoration:none}
+.redes a:active{transform:scale(.95)}
+.redes svg{width:24px;height:24px}
 .copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--champan);text-align:center;color:var(--ciruela-suave)}
 .credito{margin-top:6px;font-size:.78rem;text-align:center;color:var(--ciruela-suave)}
 
@@ -513,6 +518,7 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
       <a class="btn btn-1" data-wa href="#cita">Abrir WhatsApp</a>
       <p class="tel">Teléfono: <a data-tel href="#">&nbsp;</a></p>
       <p class="estado" hidden><i aria-hidden="true"></i><span></span></p>
+      <ul class="redes" id="redes-cita" hidden></ul>
     </div>
   </div>
 </section>
@@ -650,6 +656,8 @@ const CONFIG = {
   name: "Tu Peluquería",
   exampleAddress: "Calle de Ejemplo, 12 · Tu ciudad",
   mapEmbed: "",         /* con demo = false: URL de Google Maps «Insertar mapa» (https://www.google.com/maps/embed?...); si está vacía se ve el mapa ilustrado de ejemplo */
+  /* Redes del salón: solo se muestran las que tengan una URL https (pie y tarjeta de contacto) */
+  social: { instagram: "", facebook: "", tiktok: "" },
   privacyUrl: "",       /* con valor y demo = false: el reservador pide aceptar la privacidad */
   bookingWebhook: "",   /* opcional: URL que recibe un POST JSON por reserva */
   timeZone: "Europe/Madrid",
@@ -685,7 +693,6 @@ const SAMPLE_REVIEWS = [
   { name: "Carmen", text: "Me explicaron los precios antes de empezar y el resultado fue justo lo que pedí.", stars: 4, sample: true }
 ];
 const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp", alt: "…" }
-const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tiktok: "https://…" }
 
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -840,15 +847,25 @@ const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tikt
     }));
     $("#equipo").hidden = false;
   }
-  const networks = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
-  const links = Object.entries(SOCIAL).filter(([, url]) => /^https:\/\//.test(url));
-  if (links.length) {
-    $("#redes").append(...links.map(([k, url]) => {
-      const li = el("li"), a = el("a", networks[k] || k);
-      Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
-      li.append(a); return li;
-    }));
-    $("#redes").hidden = false;
+  /* Redes sociales: solo salen las que tengan una URL https en CONFIG.social */
+  const ICONOS = {
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    facebook: '<path d="M14 8.5h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.8H10V21h3.8v-6.2h2.5l.5-3.8h-3V8.9c0-.3.2-.4.2-.4Z"/>',
+    tiktok: '<path d="M14 4v10.5a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 4c.4 2.4 1.9 3.9 4.2 4.1"/>'
+  };
+  const NOMBRES = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
+  const redes = Object.keys(ICONOS).filter(k => /^https:\/\//.test(CONFIG.social[k] || ""));
+  if (redes.length) {
+    $$(".redes").forEach(ul => {
+      ul.replaceChildren(...redes.map(k => {
+        const li = el("li"), a = el("a");
+        a.href = CONFIG.social[k]; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.setAttribute("aria-label", `${NOMBRES[k]} (se abre en una pestaña nueva)`);
+        a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[k]}</svg>`;
+        li.append(a); return li;
+      }));
+      ul.hidden = false;
+    });
   }
 
   /* ---- Reservador (disponibilidad simulada) ---- */
