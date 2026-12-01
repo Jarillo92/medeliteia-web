@@ -183,18 +183,19 @@ dialog figure{margin:0;width:100%;height:100%;display:grid;grid-template-rows:mi
 .lb-a{bottom:20px;left:calc(50% - 60px)}
 .lb-s{bottom:20px;left:calc(50% + 12px)}
 
-/* Cita: reservador con marco doble y bloque de color */
-.cita .caja{display:grid;gap:16px}
-.cita .texto{position:relative;background:#fff;padding:36px 28px}
-.cita .texto::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
-.cita .texto>*{position:relative}
+/* Cita: reservador y contacto, dos tarjetas con marco doble y la misma altura */
+.cita .caja{display:grid;gap:20px;align-items:stretch}
+.cita .texto,.cita .accion{position:relative;background:#fff;padding:36px 28px}
+.cita .texto::before,.cita .accion::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
+.cita .texto>*,.cita .accion>*{position:relative}
 .cita .intro{margin:10px 0 24px;color:var(--ciruela-suave)}
-.cita .accion{display:grid;place-items:center;align-content:center;gap:18px;padding:32px 24px;background:var(--frambuesa);color:#fff;text-align:center}
-.cita .accion a{color:#fff}
-.cita .accion .btn{border-color:#fff}
-.cita .accion .btn:hover{background:#fff;color:var(--frambuesa-osc)}
+.cita .accion{display:grid;align-content:center;justify-items:center;gap:16px;text-align:center}
+.cita .accion h3{font-size:1.6rem}
 .cita .accion .tel a{font-weight:600;white-space:nowrap}
-@media (min-width:900px){.cita .caja{grid-template-columns:2fr 1fr;gap:32px;align-items:start}.cita .texto{padding:48px}}
+.cita .accion .estado{margin-top:4px}
+.ico-wa{display:grid;place-items:center;width:64px;height:64px;border:1px solid var(--champan);border-radius:50%;color:var(--ciruela)}
+.ico-wa svg{width:30px;height:30px}
+@media (min-width:900px){.cita .caja{grid-template-columns:2fr 1fr;gap:32px}.cita .texto{padding:48px}.cita .accion{padding:48px 32px}}
 .pasos{display:flex;gap:6px;list-style:none;margin:0 0 22px;padding:0}
 .pasos li{flex:1;padding-top:10px;border-top:3px solid var(--blush-2);font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ciruela-suave)}
 .pasos li.hecho,.pasos li[aria-current]{border-color:var(--frambuesa)}
@@ -443,9 +444,11 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
       <div id="rv-done" tabindex="-1" hidden></div>
     </div>
     <div class="accion">
-      <p>¿Prefieres escribirnos?</p>
-      <a class="btn" data-wa href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</a>
+      <span class="ico-wa" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
+      <h3>¿Prefieres escribirnos?</h3>
+      <a class="btn btn-1" data-wa href="#cita">Abrir WhatsApp</a>
       <p class="tel">Teléfono: <a data-tel href="#">&nbsp;</a></p>
+      <p class="estado" hidden><i aria-hidden="true"></i><span></span></p>
     </div>
   </div>
 </section>
@@ -658,10 +661,11 @@ const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tikt
     const { day, time } = now();
     const today = CONFIG.hours[day] || [];
     const open = today.some(([a, b]) => time >= a && time < b);
-    const badge = $("#estado");
-    badge.classList.toggle("abierto", open);
-    $("span", badge).textContent = `${open ? "Abierto" : "Cerrado"} ahora · hoy ${today.length ? slotsText(today) : "cerrado"}`;
-    badge.hidden = false;
+    $$(".estado").forEach(badge => {
+      badge.classList.toggle("abierto", open);
+      $("span", badge).textContent = `${open ? "Abierto" : "Cerrado"} ahora · hoy ${today.length ? slotsText(today) : "cerrado"}`;
+      badge.hidden = false;
+    });
     $("#horario").replaceChildren(...[1,2,3,4,5,6,0].map(d => {
       const tr = el("tr"), th = el("th", DAYS[d]);
       th.scope = "row";
