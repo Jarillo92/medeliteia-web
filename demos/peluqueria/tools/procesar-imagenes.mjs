@@ -1,6 +1,7 @@
 // Genera las fotos de la galería (WebP, 3:4, 440 y 800 px de ancho) a partir de los originales.
 // Uso: node procesar-imagenes.mjs [carpeta-de-originales]   (por defecto ../originales)
 // Originales: <carpeta>/galeria-1..8.{jpg,jpeg,png,webp,avif}. Cada WebP pesa ≤90 KB.
+// Además genera servicio-1..3-640.webp (4:5) para las tarjetas de servicios, reutilizando fotos de la galería.
 // La foto de portada (portada-modelo-*, portada-movil-*) se copia a mano, ya optimizada.
 import sharp from 'sharp';
 import { readdir } from 'node:fs/promises';
@@ -35,6 +36,21 @@ for (let n = 1; n <= 8; n++) {
     kb.push(`${(buf.length / 1024).toFixed(0)} KB`);
   }
   console.log(`✓ galeria-${n}: ${kb.join(' + ')}`);
+  hechas++;
+}
+// Tarjetas de servicios: servicio-N desde galeria-X (corte, color, tratamientos y recogidos)
+const SERVICIOS = [[1, 4], [2, 3], [3, 1]];
+for (const [n, g] of SERVICIOS) {
+  const f = ficheros.find(x => parse(x).name.toLowerCase() === `galeria-${g}` && EXT.has(parse(x).ext.toLowerCase()));
+  if (!f) { faltan.push(`servicio-${n} (necesita galeria-${g})`); continue; }
+  let buf, q = 82;
+  for (; q >= 40; q -= 6) {
+    buf = await sharp(join(origenes, f)).rotate().resize(640, 800, { fit: 'cover', position: 'attention' }).webp({ quality: q, effort: 6 }).toBuffer();
+    if (buf.length <= MAX_KB * 1024) break;
+  }
+  if (buf.length > MAX_KB * 1024) { console.warn(`⚠ servicio-${n}-640: ${(buf.length / 1024).toFixed(0)} KB supera ${MAX_KB} KB`); avisos++; }
+  await sharp(buf).toFile(join(destino, `servicio-${n}-640.webp`));
+  console.log(`✓ servicio-${n}-640: ${(buf.length / 1024).toFixed(0)} KB (desde galeria-${g})`);
   hechas++;
 }
 console.log(`\n${hechas} fotos procesadas, ${avisos} avisos.`);

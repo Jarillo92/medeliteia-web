@@ -11,6 +11,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Tu Peluquería · Peluquería">
 <meta property="og:description" content="Demo de web para peluquerías creada por MedElite IA.">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2336E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,6 +150,43 @@ html:not(.js) .burger,html:not(.js) nav{display:none}
 .precios li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--blush-2);font-size:.9rem}
 .precios li:last-child{border:0}
 .precios b{font-weight:600;white-space:nowrap}
+.btn-sm{min-height:40px;padding:8px 20px;font-size:.72rem}
+/* Servicios: sin JavaScript, tarjeta plana (foto arriba y precios debajo) */
+.srv{padding:0}
+.srv::before{display:none}
+.srv-front img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--blush-2)}
+.srv-front h3{margin:0;padding:18px 24px;border:0;font-size:1.7rem}
+.srv-back{position:relative;padding:8px 28px 28px}
+.srv-back::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
+.srv-back>*{position:relative}
+.srv-back .precios{margin-bottom:16px;padding-top:8px}
+.srv-back .btn{display:flex;width:fit-content;margin-inline:auto}
+/* Con JavaScript: tarjeta que gira en 3D */
+.js .srv.flip{width:100%;min-width:0;aspect-ratio:4/5;min-height:470px;perspective:1400px;background:none}
+.srv-in{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.flip.on .srv-in{transform:rotateY(180deg)}
+.flip .srv-front,.flip .srv-back{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;background:#fff}
+.flip .srv-back{transform:rotateY(180deg);display:flex;flex-direction:column;padding:30px 28px 26px;overflow:auto}
+.flip .srv-back h3{padding:0 0 14px;margin:0 0 8px;font-size:1.7rem;border-bottom:1px solid var(--champan);text-align:center}
+.flip .srv-back h3:focus{outline:none}
+.flip .srv-back .precios{margin:0 0 16px;padding:0}
+.flip .srv-back .btn{margin-top:auto}
+.flip .srv-back .volver{margin:10px auto 0}
+.front-btn{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:var(--blush-2);color:var(--ciruela);font:inherit;text-align:left;cursor:pointer}
+.front-btn img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.front-btn .pie{position:absolute;left:0;right:0;bottom:0;padding:16px 22px 14px;background:rgba(255,249,245,.94);border-top:1px solid var(--champan)}
+.front-btn .nom{display:block;font:italic 500 1.7rem/1.1 var(--serif)}
+.front-btn .hint{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.78rem;font-weight:500;color:var(--frambuesa-osc)}
+.front-btn .hint svg{width:16px;height:16px;flex:none}
+.volver{display:block;padding:8px 14px;border:0;background:none;color:var(--ciruela-suave);font:500 .8rem var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (hover:hover){.front-btn:hover img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){
+  .srv-in{transform:none!important}
+  .flip .srv-front,.flip .srv-back{transition:opacity .25s,visibility .25s!important}
+  .flip .srv-back{transform:none;opacity:0;visibility:hidden}
+  .flip.on .srv-back{opacity:1;visibility:visible}
+  .flip.on .srv-front{opacity:0;visibility:hidden}
+}
 .nota{max-width:700px;margin:32px auto 0;text-align:center;font-size:.88rem;color:var(--ciruela-suave)}
 .otro{margin-top:16px;text-align:center;font-weight:500}
 
@@ -298,8 +336,8 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
 .flota svg{width:30px;height:30px}
 
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.23,1,.32,1)}
-  .reveal.visto{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.23,1,.32,1)}
+  .js .reveal.visto{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -310,6 +348,7 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-tijeras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-giro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
 </svg>
 
@@ -378,17 +417,35 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
     </div>
     <p class="rotulo-ej">Precios de ejemplo</p>
     <div class="tarjetas">
-      <article class="tarjeta reveal">
-        <h3>Corte y peinado</h3>
-        <ul class="precios" data-cat="0"></ul>
+      <article class="tarjeta srv reveal">
+        <div class="srv-front">
+          <img src="assets/img/servicio-1-640.webp" width="640" height="800" loading="lazy" decoding="async" alt="Peluquero cortando el pelo con tijeras en un salón">
+          <h3>Corte y peinado</h3>
+        </div>
+        <div class="srv-back">
+          <ul class="precios" data-cat="0"><li><span>Corte señora</span><b>18 €</b></li><li><span>Corte caballero</span><b>12 €</b></li><li><span>Corte de niño</span><b>10 €</b></li><li><span>Lavado y peinado</span><b>15 €</b></li><li><span>Peinado de fiesta</span><b>25 €</b></li></ul>
+          <a class="btn btn-1 btn-sm" href="#cita" data-cat="0">Pedir cita</a>
+        </div>
       </article>
-      <article class="tarjeta reveal">
-        <h3>Color y mechas</h3>
-        <ul class="precios" data-cat="1"></ul>
+      <article class="tarjeta srv reveal">
+        <div class="srv-front">
+          <img src="assets/img/servicio-2-640.webp" width="640" height="800" loading="lazy" decoding="async" alt="Melena con balayage en tonos dorados">
+          <h3>Color y mechas</h3>
+        </div>
+        <div class="srv-back">
+          <ul class="precios" data-cat="1"><li><span>Tinte</span><b>desde 30 €</b></li><li><span>Mechas</span><b>desde 50 €</b></li><li><span>Balayage</span><b>desde 80 €</b></li><li><span>Matiz y tono</span><b>25 €</b></li><li><span>Retoque de raíz</span><b>28 €</b></li></ul>
+          <a class="btn btn-1 btn-sm" href="#cita" data-cat="1">Pedir cita</a>
+        </div>
       </article>
-      <article class="tarjeta reveal">
-        <h3>Tratamientos y recogidos</h3>
-        <ul class="precios" data-cat="2"></ul>
+      <article class="tarjeta srv reveal">
+        <div class="srv-front">
+          <img src="assets/img/servicio-3-640.webp" width="640" height="800" loading="lazy" decoding="async" alt="Recogido de rizos rubios mientras la peluquera lo peina">
+          <h3>Tratamientos y recogidos</h3>
+        </div>
+        <div class="srv-back">
+          <ul class="precios" data-cat="2"><li><span>Hidratación</span><b>20 €</b></li><li><span>Tratamiento de queratina</span><b>desde 45 €</b></li><li><span>Mascarilla con calor</span><b>12 €</b></li><li><span>Semirrecogido</span><b>25 €</b></li><li><span>Recogido</span><b>35 €</b></li></ul>
+          <a class="btn btn-1 btn-sm" href="#cita" data-cat="2">Pedir cita</a>
+        </div>
       </article>
     </div>
     <p class="nota">Precios de ejemplo: cada peluquería pone los suyos. Normalmente incluyen lavado y productos básicos; el precio final puede variar según la longitud del cabello.</p>
@@ -689,10 +746,37 @@ const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tikt
   document.documentElement.style.setProperty("--flota-base", `${CONFIG.floatBottom}px`);
 
   /* ---- Tarjetas de precios ---- */
+  /* El HTML ya trae los precios (para verlos sin JavaScript); aquí se regeneran desde CATALOGO, que manda */
   $$(".precios[data-cat]").forEach(ul => {
-    CATALOGO[Number(ul.dataset.cat)].items.forEach(([n, p]) => {
-      const li = el("li"); li.append(el("span", n), el("b", p)); ul.append(li);
-    });
+    ul.replaceChildren(...CATALOGO[Number(ul.dataset.cat)].items.map(([n, p]) => {
+      const li = el("li"); li.append(el("span", n), el("b", p)); return li;
+    }));
+  });
+  /* ---- Tarjetas de servicios que giran (mejora progresiva) ---- */
+  $$(".srv").forEach((art, i) => {
+    const front = $(".srv-front", art), back = $(".srv-back", art), img = $("img", front);
+    const title = $("h3", front).textContent;
+    const inner = el("div", "", "srv-in"), btn = el("button", "", "front-btn"), pie = el("span", "", "pie"), hint = el("span", "", "hint");
+    const ico = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    ico.setAttribute("aria-hidden", "true"); ico.innerHTML = '<use href="#i-giro"/>';
+    hint.append(ico, "Toca para ver precios");
+    pie.append(el("span", title, "nom"), hint);
+    btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", `srv-back-${i}`);
+    btn.append(img, pie); front.replaceChildren(btn);
+    back.id = `srv-back-${i}`;
+    const h3 = el("h3", title); h3.tabIndex = -1; back.prepend(h3);
+    const vol = el("button", "Volver a la foto", "volver"); vol.type = "button"; back.append(vol);
+    back.inert = true;
+    inner.append(front, back); art.append(inner); art.classList.add("flip");
+    const flip = on => {
+      art.classList.toggle("on", on);
+      front.inert = on; back.inert = !on;
+      btn.setAttribute("aria-expanded", String(on));
+      (on ? h3 : btn).focus({ preventScroll: true });
+    };
+    btn.addEventListener("click", () => flip(true));
+    vol.addEventListener("click", () => flip(false));
+    back.addEventListener("keydown", e => { if (e.key === "Escape") flip(false); });
   });
 
   /* ---- Horario y estado en hora de Madrid ---- */
@@ -903,6 +987,13 @@ const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tikt
   if (!DEMO) { $("#rv-demo-nota").textContent = ""; $(".cita .intro").textContent = "Elige servicio, día y hora en cuatro pasos y confírmalo por WhatsApp."; }
   else if (CONFIG.bookingWebhook) $("#rv-demo-nota").textContent = "Demo: disponibilidad de ejemplo.";
   renderServices(); go(1, false);
+  /* «Pedir cita» de una tarjeta de servicios: preselecciona el primer servicio de esa categoría */
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cat]"); if (!a) return;
+    st.svc = SERVICES.find(s => s.ci === Number(a.dataset.cat));
+    renderServices(); go(1, false);
+    setTimeout(() => $("#rv-serv input:checked")?.focus({ preventScroll: true }), 500);
+  });
 
   /* ---- Cabecera sólida al bajar ---- */
   const solid = () => $("header").classList.toggle("solida", scrollY > 20);
