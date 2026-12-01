@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu Peluquería · Web de ejemplo</title>
-<meta name="description" content="Demo de web para peluquerías y centros de belleza creada por MedElite IA: servicios, galería y reserva de cita online.">
-<meta name="robots" content="noindex, nofollow">
+<title>Tu Peluquería · Peluquería</title>
+<meta name="description" content="Demo de web para peluquerías creada por MedElite IA: servicios, galería y reserva de cita.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFF9F5">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Tu Peluquería · Web de ejemplo">
-<meta property="og:description" content="Demo de web para peluquerías y centros de belleza creada por MedElite IA.">
+<meta property="og:title" content="Tu Peluquería · Peluquería">
+<meta property="og:description" content="Demo de web para peluquerías creada por MedElite IA.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2336E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
   --crema:#FFF9F5; --blush:#FCE8EC; --blush-2:#F8D7E0;
@@ -23,34 +23,34 @@
   --ciruela:#2B2326; --ciruela-suave:#6B5C62; --wa:#25D366;
   --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
   --sans:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --cab:72px;
+  --cab:76px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--cab);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--crema);color:var(--ciruela);font:400 1rem/1.65 var(--sans);overflow-wrap:anywhere}
+body{margin:0;background:var(--crema);color:var(--ciruela);font:400 1rem/1.65 var(--sans);overflow-wrap:break-word}
 [hidden]{display:none!important}
-img,svg{display:block;max-width:100%}
+img,svg,iframe{display:block;max-width:100%}
 img{height:auto}
 a{color:var(--frambuesa-osc);text-underline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.3rem,6vw,4rem);font-style:italic}
-h2{font-size:clamp(1.9rem,4vw,2.7rem);font-style:italic}
-h3{font-size:1.55rem}
+h1,h2,h3{font-family:var(--serif);font-style:italic;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+h3{font-size:1.7rem}
 h1 em,h2 em{color:var(--frambuesa)}
 .blush h2 em{color:var(--frambuesa-osc)}
 p{margin:0}
 :focus-visible{outline:3px solid var(--frambuesa-osc);outline-offset:3px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 section{padding:clamp(48px,7vw,88px) 0}
 .blush{background:var(--blush)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.titulo{text-align:center;max-width:700px;margin:0 auto 40px}
+#servicios{background:linear-gradient(180deg,var(--blush),#FEF4F3 50%,var(--blush))}
+.titulo{text-align:center;max-width:720px;margin:0 auto 44px}
 .titulo::after{content:"";display:block;width:44px;height:20px;margin:18px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' fill='none' stroke='%23C79A6B'%3E%3Cpath d='M22 1l9 9-9 9-9-9zM9 4l6 6-6 6-6-6zM35 4l6 6-6 6-6-6z'/%3E%3C/svg%3E") center/contain no-repeat}
 .titulo p{margin-top:12px;color:var(--ciruela-suave)}
-.salto{position:absolute;left:12px;top:-80px;z-index:100;background:var(--frambuesa);color:#fff;padding:10px 18px;border-radius:999px}
+.salto{position:absolute;left:12px;top:-80px;z-index:100;background:var(--frambuesa);color:#fff;padding:10px 18px}
 .salto:focus{top:12px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;border-radius:999px;border:1.5px solid transparent;font:600 .78rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s,transform .16s ease-out}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:0;border:1px solid transparent;font:600 .78rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background-color .2s,color .2s,transform .16s ease-out}
 .btn:active{transform:scale(.97)}
 .btn-1{background:var(--frambuesa);color:#fff}
 .btn-1:hover{background:var(--frambuesa-osc)}
@@ -58,116 +58,149 @@ section{padding:clamp(48px,7vw,88px) 0}
 .btn-2:hover{background:var(--frambuesa-osc);border-color:var(--frambuesa-osc);color:#fff}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* Cabecera */
-header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,249,245,.92);transition:background-color .25s,box-shadow .25s}
-header.solida{background:var(--crema);box-shadow:0 1px 0 var(--blush-2)}
-.cab{height:var(--cab);display:flex;align-items:center;gap:8px}
-.marca{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0;color:var(--ciruela);text-decoration:none;font:italic 600 clamp(1.15rem,4.8vw,1.7rem)/1.05 var(--serif)}
+/* Cabecera: celdas separadas por líneas finas */
+header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(255,249,245,.9);transition:background-color .25s}
+header.solida{background:var(--crema);box-shadow:0 1px 0 var(--blush-2),0 8px 24px rgba(161,42,90,.07)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:6px;height:1px;background:var(--champan);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+.cab{height:var(--cab);display:flex;align-items:stretch}
+.marca{display:flex;align-items:center;gap:8px;margin-right:auto;min-width:0;padding-right:12px;color:var(--ciruela);text-decoration:none;font:italic 500 clamp(1.15rem,4.8vw,1.75rem)/1.05 var(--serif)}
 .marca svg{width:24px;height:24px;flex:none;color:var(--frambuesa)}
-.marca span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cab .btn{flex:none;white-space:nowrap;min-height:42px;padding:8px 18px;font-size:.72rem}
-.burger{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1.5px solid var(--champan);border-radius:50%;background:transparent;color:var(--ciruela);cursor:pointer}
+.marca span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:3px}
+.cab .btn{align-self:center;min-height:42px;padding:8px 14px;font-size:.72rem}
+.burger{display:grid;place-items:center;align-self:center;width:44px;height:44px;flex:none;margin-left:8px;border:1px solid var(--champan);background:transparent;color:var(--ciruela);cursor:pointer}
 .burger svg{width:22px;height:22px}
 nav ul{list-style:none;margin:0;padding:8px 20px 16px}
 nav a{display:block;padding:12px 4px;color:var(--ciruela);text-decoration:none;font-weight:500;font-size:.9rem}
 nav a:hover{color:var(--frambuesa-osc)}
 .js nav{display:none;position:absolute;top:var(--cab);left:0;right:0;background:var(--crema);border-bottom:1px solid var(--champan)}
 .js nav.abierto{display:block}
+html:not(.js) .burger,html:not(.js) nav{display:none}
 @media (min-width:860px){
   .burger{display:none!important}
-  html nav,html.js nav{display:block;position:static;background:none;border:0}
-  nav ul{display:flex;gap:34px;padding:0}
-  nav a{padding:8px 4px}
+  html nav,html.js nav,html:not(.js) nav{display:flex;flex:2;justify-content:center;position:static;background:none;border:0}
+  nav ul{display:flex;align-items:center;gap:40px;padding:0}
+  .marca{flex:1}
+  .caja-wa{flex:1;display:flex;justify-content:flex-end}
 }
+.caja-wa{display:flex}
 
-/* Portada */
-.hero{padding:calc(var(--cab) + 24px) 0 clamp(48px,7vw,80px);background:linear-gradient(180deg,var(--blush),var(--crema))}
-.hero .wrap{display:grid;gap:36px;align-items:center}
-.hero-foto{position:relative;width:min(100%,420px);margin-inline:auto;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;border:1.5px solid var(--champan);padding:8px;background:var(--crema)}
-.hero-foto img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 16px 16px;background:var(--blush-2)}
-.panel{text-align:center}
+/* Pestaña lateral */
+.pestana{position:fixed;right:0;top:52%;z-index:30;display:none;padding:14px 18px;background:var(--frambuesa);color:#fff;font:600 .85rem/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.pestana:hover{background:var(--frambuesa-osc)}
+@media (min-width:1360px){.pestana{display:block}}
+
+/* Portada: texto sobre degradado rosado y foto fundida a la derecha */
+.hero{position:relative;overflow:hidden;padding:var(--cab) 0 0;background:linear-gradient(100deg,var(--blush) 0%,#FEF1F1 40%,var(--crema) 75%)}
+.hero picture{display:block}
+.hero picture img{width:100%;height:min(89vw,54svh);object-fit:cover;object-position:50% 15%;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.referencia{position:absolute;top:calc(var(--cab) + 8px);right:10px;font-size:.68rem;color:var(--ciruela-suave)}
+.panel{position:relative;max-width:600px;margin:-24px auto 0;padding:0 20px 72px;text-align:center}
 .etiqueta{font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--frambuesa-osc);margin-bottom:14px}
-.sub{margin:18px auto 28px;max-width:30em;color:var(--ciruela-suave);font-size:1.05rem}
+.hero .sub{margin:18px auto 28px;max-width:30em;color:var(--ciruela-suave);font-size:1.05rem}
 .botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .estado{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;font-size:.85rem;font-weight:500}
 .estado i{width:10px;height:10px;border-radius:50%;background:var(--ciruela-suave);flex:none}
 .estado.abierto i{background:#1E8E4E}
+.hilos{position:absolute;inset:auto 0 0;width:100%;height:46%;pointer-events:none;fill:none;stroke:var(--champan);stroke-width:1.2}
+.hilos path{vector-effect:non-scaling-stroke;opacity:.55;stroke-dasharray:420 140;animation:fluir 14s linear infinite}
+.hilos path:nth-child(2){opacity:.38;animation-duration:20s;animation-direction:reverse}
+.hilos path:nth-child(3){opacity:.25;stroke:var(--frambuesa);animation-duration:26s}
+@keyframes fluir{to{stroke-dashoffset:-1120}}
+@media (max-width:859px){.hilos{bottom:clamp(30px,6vw,52px);height:34px}}
 @media (min-width:860px){
-  .hero{padding-top:calc(var(--cab) + 40px)}
-  .hero .wrap{grid-template-columns:1.1fr .9fr}
-  .panel{text-align:left;order:-1}
-  .sub{margin-inline:0}
+  .hero{height:clamp(620px,100svh,900px);display:flex;align-items:center}
+  .hero picture{position:absolute;top:var(--cab);right:0;bottom:0;width:60%;mix-blend-mode:multiply}
+  .hero picture img{height:100%;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+  .hero .wrap{position:relative}
+  .panel{margin:0;width:46%;max-width:560px;padding:0;text-align:left}
+  .panel h1{font-size:clamp(3rem,5.4vw,5.2rem)}
+  .hero .sub{margin-inline:0}
   .botones,.estado{justify-content:flex-start}
 }
 
-/* Presentación */
-.presenta{padding-block:clamp(40px,6vw,72px) 0}
-.presenta .titulo{margin-bottom:0}
+/* Cambios de sección: ondas con líneas en movimiento */
+.onda{position:relative;height:clamp(48px,7vw,104px);overflow:hidden;background:var(--de);margin-bottom:-1px}
+.onda svg{position:absolute;left:0;top:0;width:200%;max-width:none;height:100%;fill:none;animation:deslizar var(--t,22s) linear infinite}
+.onda path{vector-effect:non-scaling-stroke}
+.onda .relleno{fill:var(--a)}
+.onda .linea{stroke:var(--champan);stroke-width:1.2}
+.onda .linea2{stroke:var(--champan);stroke-width:1;opacity:.55}
+.onda .linea3{stroke:var(--frambuesa);stroke-width:1;opacity:.3}
+.onda.inversa svg{animation-direction:reverse}
+@keyframes deslizar{to{transform:translateX(-50%)}}
+.hero+.onda{margin-top:calc(2px - clamp(48px,7vw,104px));z-index:1;background:transparent}
 
-/* Servicios: tarjetas que giran */
-.tarjetas{display:grid;gap:24px}
-@media (min-width:900px){.tarjetas{grid-template-columns:repeat(3,1fr)}}
-.flip{perspective:1400px;aspect-ratio:4/5.4;min-height:430px}
-.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.23,1,.32,1)}
-.flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1.5px solid var(--champan);border-radius:28px;overflow:hidden}
-.back{transform:rotateY(180deg);display:flex;flex-direction:column;padding:26px 24px 22px;overflow:auto}
-.front-btn{display:flex;flex-direction:column;width:100%;height:100%;padding:10px;border:0;background:transparent;color:inherit;font:inherit;text-align:center;cursor:pointer}
-.front-btn .foto{flex:1;min-height:0;border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--blush-2)}
-.front-btn img{width:100%;height:100%;object-fit:cover}
-.front-btn .nom{display:block;padding:14px 8px 2px;font:italic 600 1.6rem/1.1 var(--serif)}
-.front-btn .hint{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:2px 8px 10px;font-size:.78rem;font-weight:500;color:var(--frambuesa-osc)}
-.front-btn .hint svg{width:16px;height:16px}
-.back h3{font-style:italic;text-align:center;padding-bottom:12px;border-bottom:1px solid var(--champan)}
-.precios{list-style:none;margin:6px 0 14px;padding:0}
-.precios li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--blush-2);font-size:.88rem}
+/* Presentación */
+.presenta{padding-top:32px}
+.presenta .titulo{margin-bottom:0}
+.presenta .titulo p{margin-top:22px}
+.presenta .titulo::after{display:none}
+.presenta h2::after{content:"";display:block;width:44px;height:20px;margin:18px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' fill='none' stroke='%23C79A6B'%3E%3Cpath d='M22 1l9 9-9 9-9-9zM9 4l6 6-6 6-6-6zM35 4l6 6-6 6-6-6z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Servicios */
+.tarjetas{display:grid;gap:20px}
+@media (min-width:900px){.tarjetas{grid-template-columns:repeat(3,1fr);align-items:start}}
+.tarjeta{position:relative;background:#fff;padding:36px 28px}
+.tarjeta::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
+.tarjeta h3{position:relative;text-align:center;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--champan)}
+.precios{position:relative;list-style:none;margin:0;padding:0}
+.precios li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--blush-2);font-size:.9rem}
 .precios li:last-child{border:0}
 .precios b{font-weight:600;white-space:nowrap}
-.back .btn{margin-top:auto}
-.volver{margin-top:10px;align-self:center;padding:8px 14px;border:0;background:none;color:var(--ciruela-suave);font:500 .8rem var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.nota{max-width:700px;margin:28px auto 0;text-align:center;font-size:.88rem;color:var(--ciruela-suave)}
-@media (hover:hover){.front-btn:hover .nom{color:var(--frambuesa-osc)}}
-@media (prefers-reduced-motion:reduce){
-  .flip-in{transform:none!important;transition:none}
-  .face{transition:opacity .25s,visibility .25s}
-  .back{transform:none;opacity:0;visibility:hidden}
-  .flip.on .back{opacity:1;visibility:visible}
-  .flip.on .front{opacity:0;visibility:hidden}
-}
+.nota{max-width:700px;margin:32px auto 0;text-align:center;font-size:.88rem;color:var(--ciruela-suave)}
+.otro{margin-top:16px;text-align:center;font-weight:500}
 
-/* Galería en mosaico */
-#galeria{padding-bottom:clamp(40px,5vw,64px)}
-.galeria{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,40vw,230px);grid-auto-flow:dense;gap:10px;list-style:none;margin:0 auto;padding:0;max-width:1180px;width:calc(100% - 20px)}
+/* Galería en mosaico: tamaños mezclados */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,42vw,260px);grid-auto-flow:dense;gap:8px;list-style:none;margin:0;padding:0 8px}
 .galeria li:nth-child(1){grid-column:span 2;grid-row:span 2}
 .galeria li:nth-child(3){grid-row:span 2}
-.galeria a{position:relative;display:block;height:100%;overflow:hidden;border-radius:22px;background:var(--blush-2);cursor:zoom-in}
-.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
-.galeria span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:5px 14px;border-radius:999px;background:rgba(255,249,245,.94);color:var(--ciruela);font:500 .78rem/1.3 var(--sans)}
-@media (hover:hover){.galeria a:hover img{transform:scale(1.04)}}
-@media (min-width:860px){
-  .galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(200px,19vw,280px)}
+.galeria a{position:relative;display:block;height:100%;overflow:hidden;background:var(--blush-2);cursor:zoom-in}
+.galeria a:focus-visible{outline-offset:-5px}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.galeria span{position:absolute;left:0;bottom:12px;max-width:calc(100% - 12px);padding:6px 14px;background:rgba(255,249,245,.94);color:var(--ciruela);font:italic 500 .95rem/1.3 var(--serif);letter-spacing:.02em;border-left:2px solid var(--champan);transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .35s}
+@media (hover:hover){
+  .galeria span{opacity:0;transform:translateY(8px)}
+  .galeria a:hover span,.galeria a:focus-visible span{opacity:1;transform:none}
+  .galeria a:hover img{transform:scale(1.05)}
 }
-.pie-galeria{margin-top:16px;text-align:center;font-size:.85rem;color:var(--ciruela-suave)}
+@media (min-width:860px){
+  .galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,19vw,290px);max-width:1440px;margin-inline:auto;gap:10px}
+}
+.pie-galeria{margin-top:18px;text-align:center;font-size:.85rem;color:var(--ciruela-suave)}
+#galeria{padding-bottom:24px}
 dialog{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:72px 16px 88px;border:0;background:var(--crema);color:var(--ciruela)}
-dialog[open]{display:grid;place-items:center}
+dialog[open]{display:grid;place-items:center;grid-template:minmax(0,1fr) auto / minmax(0,1fr)}
 dialog::backdrop{background:var(--crema)}
-dialog figure{margin:0;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
-dialog img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:22px;min-height:0;object-fit:contain}
+dialog img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0}
 dialog figcaption{margin-top:12px;text-align:center;font-size:.9rem;color:var(--ciruela-suave)}
-.lb{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--champan);border-radius:50%;background:#fff;color:var(--ciruela);cursor:pointer}
+dialog figure{margin:0;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center}
+.lb{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--champan);background:#fff;color:var(--ciruela);cursor:pointer}
 .lb:hover{background:var(--blush-2)}
 .lb svg{width:22px;height:22px}
 .lb-x{top:14px;right:14px}
 .lb-a{bottom:20px;left:calc(50% - 60px)}
 .lb-s{bottom:20px;left:calc(50% + 12px)}
 
-/* Reservador */
-.rv{max-width:760px;margin:0 auto;background:#fff;border:1.5px solid var(--champan);border-radius:28px;padding:clamp(22px,4vw,40px)}
-.pasos{display:flex;gap:6px;list-style:none;margin:0 0 24px;padding:0}
-.pasos li{flex:1;padding-top:10px;border-top:3px solid var(--blush-2);font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ciruela-suave)}
+/* Cita: reservador con marco doble y bloque de color */
+.cita{background:var(--blush)}
+.cita .caja{display:grid;gap:16px}
+.cita .texto{position:relative;background:#fff;padding:36px 28px}
+.cita .texto::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
+.cita .texto>*{position:relative}
+.cita .intro{margin:10px 0 24px;color:var(--ciruela-suave)}
+.cita .accion{display:grid;place-items:center;align-content:center;gap:18px;padding:32px 24px;background:var(--frambuesa);color:#fff;text-align:center}
+.cita .accion a{color:#fff}
+.cita .accion .btn{border-color:#fff}
+.cita .accion .btn:hover{background:#fff;color:var(--frambuesa-osc)}
+.cita .accion .tel a{font-weight:600;white-space:nowrap}
+@media (min-width:900px){.cita .caja{grid-template-columns:2fr 1fr;gap:32px;align-items:start}.cita .texto{padding:48px}}
+.pasos{display:flex;gap:6px;list-style:none;margin:0 0 22px;padding:0}
+.pasos li{flex:1;padding-top:10px;border-top:3px solid var(--blush-2);font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ciruela-suave)}
 .pasos li.hecho,.pasos li[aria-current]{border-color:var(--frambuesa)}
 .pasos li[aria-current]{color:var(--frambuesa-osc);font-weight:600}
-.paso h3{margin-bottom:6px;font-style:italic}
+.paso h3{margin-bottom:6px;font-size:1.5rem}
 .paso h3:focus{outline:none}
 .ayuda{font-size:.85rem;color:var(--ciruela-suave);margin-bottom:16px}
 .grupo{margin-bottom:16px}
@@ -175,20 +208,20 @@ dialog figcaption{margin-top:12px;text-align:center;font-size:.9rem;color:var(--
 .opciones{display:flex;flex-wrap:wrap;gap:8px}
 .opc{position:relative}
 .opc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opc span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border:1.5px solid var(--champan);border-radius:999px;background:#fff;font-size:.88rem;line-height:1.25;text-align:center;transition:background-color .15s,color .15s}
+.opc span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border:1px solid var(--champan);background:#fff;font-size:.88rem;line-height:1.25;text-align:center;transition:background-color .15s,color .15s}
 .opc input:checked+span{background:var(--frambuesa);border-color:var(--frambuesa);color:#fff}
 .opc input:focus-visible+span{outline:3px solid var(--frambuesa-osc);outline-offset:3px}
 .opc input:disabled{cursor:not-allowed}
-.opc input:disabled+span{opacity:.4;text-decoration:line-through;background:var(--blush)}
+.opc input:disabled+span{opacity:.45;text-decoration:line-through;background:var(--blush)}
 .opc b{font-weight:600}
-.opc small{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
-.opc.dia span{min-width:62px;padding:8px 6px;border-radius:20px}
-.opc.dia b{font-size:1.15rem}
+.opc small{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.opc.dia span{min-width:62px;padding:8px 6px}
+.opc.dia b{font-size:1.1rem}
 .opc.hora span{min-width:78px;font-weight:500}
 label.campo{display:block;margin-bottom:14px;font-size:.85rem;font-weight:500}
-.campo input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 16px;border:1.5px solid var(--champan);border-radius:16px;background:#fff;color:var(--ciruela);font:inherit}
+.campo input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid var(--champan);border-radius:0;background:#fff;color:var(--ciruela);font:inherit}
 .campo input[aria-invalid=true]{border-color:var(--frambuesa);box-shadow:0 0 0 1px var(--frambuesa)}
-.resumen{margin:0 0 18px;padding:14px 18px;border-radius:18px;background:var(--blush);font-size:.9rem}
+.resumen{margin:0 0 18px;padding:12px 16px;background:var(--blush);font-size:.9rem}
 .resumen div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
 .resumen dt{color:var(--ciruela-suave)}
 .resumen dd{margin:0;font-weight:600;text-align:right}
@@ -197,64 +230,79 @@ label.campo{display:block;margin-bottom:14px;font-size:.85rem;font-weight:500}
 .err{min-height:1.4em;margin-bottom:8px;font-size:.88rem;font-weight:500;color:var(--frambuesa-osc)}
 .rv-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rv-nav .btn{flex:1 1 150px}
-.demo-nota{margin-top:16px;text-align:center;font-size:.82rem;color:var(--ciruela-suave)}
+.demo-nota{margin-top:14px;text-align:center;font-size:.82rem;color:var(--ciruela-suave)}
 #rv-done{text-align:center}
 #rv-done:focus{outline:none}
-#rv-done h3{margin-bottom:10px;font-style:italic}
+#rv-done h3{margin-bottom:10px}
 #rv-done .botones{margin-top:20px}
 
-/* Reseñas */
+/* Reseñas y equipo */
 .rejilla{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.resena{margin:0;border:1.5px solid var(--champan);border-radius:24px;padding:28px 24px;background:#fff}
-.muestra{display:inline-block;margin-bottom:12px;padding:4px 12px;border:1px dashed var(--frambuesa);border-radius:999px;color:var(--frambuesa-osc);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.resena,.persona{margin:0;border:1px solid var(--champan);padding:28px 24px;background:#fff}
+.rotulo-ej{display:block;width:fit-content;margin:0 auto 24px;padding:4px 12px;border:1px dashed var(--frambuesa);color:var(--frambuesa-osc);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.muestra{display:inline-block;margin-bottom:12px;padding:4px 10px;border:1px dashed var(--frambuesa);color:var(--frambuesa-osc);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#lista-resenas{max-width:560px;margin-inline:auto;text-align:center}
+#lista-resenas:has(>:nth-child(2)){max-width:none}
 .estrellas{color:var(--champan);letter-spacing:3px;font-size:1.2rem}
 .resena blockquote{margin:10px 0 14px}
-.resena figcaption{font-weight:600;font-size:.9rem}
-#resenas{padding-bottom:24px}
+.persona{text-align:center}
+.persona .arco{aspect-ratio:3/4;margin-bottom:18px;overflow:hidden}
+.persona img{width:100%;height:100%;object-fit:cover}
+
+.ver-google{margin-top:8px;text-align:center}
+.rejilla:not(:empty)+.ver-google{margin-top:32px}
+#resenas{padding-block:32px 24px}
 
 /* Ubicación */
-.ubi{display:grid;gap:32px}
-@media (min-width:860px){.ubi{grid-template-columns:1fr 1.2fr;gap:48px}}
-.caja-horario{padding:12px 16px 4px;background:#fff;border:1.5px solid var(--champan);border-radius:24px}
+.ubi{display:grid;gap:40px}
+@media (min-width:860px){.ubi{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+address{font-style:normal;margin-bottom:20px}
+.caja-horario{margin:32px 0 20px;padding:12px 16px 4px;background:#fff;border:3px double var(--champan)}
 table{width:100%;border-collapse:collapse}
 caption{text-align:left;padding:10px 12px;font:600 .8rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--frambuesa-osc)}
 th,td{padding:10px 12px;text-align:left;border-top:1px solid var(--blush-2);font-size:.9rem}
 th{font-weight:500}
 td{text-align:right;white-space:nowrap}
 tr.hoy{background:var(--blush)}
-tr.hoy th,tr.hoy td{font-weight:600}
-.hoy small{margin-left:8px;color:var(--frambuesa-osc);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
-.aviso{margin-top:12px;font-size:.85rem;color:var(--ciruela-suave)}
-.mapa{display:grid;place-items:center;align-content:center;gap:14px;min-height:300px;padding:32px 24px;border:1.5px dashed var(--champan);border-radius:24px;background:var(--blush);text-align:center;color:var(--ciruela-suave)}
-.mapa svg{width:40px;height:40px;color:var(--champan)}
-address{font-style:normal;margin-bottom:18px}
+tr.hoy th,tr.hoy td{font-weight:600;border-color:var(--champan)}
+.hoy small{margin-left:8px;color:var(--frambuesa-osc);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.aviso{font-size:.85rem;color:var(--ciruela-suave)}
+.contacto-card{position:relative;display:grid;align-content:center;gap:14px;min-height:300px;padding:36px 28px;background:#fff;text-align:center}
+.contacto-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--champan);pointer-events:none}
+.contacto-card>*{position:relative}
+.contacto-card .btn{justify-self:center}
 
-/* Franja de demo y pie */
-.franja{padding:28px 0;background:var(--ciruela-suave);color:#fff}
-.franja .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;text-align:center}
-.franja p{max-width:46em;font-size:.92rem}
-.franja a{color:#fff}
-.franja .btn{border-color:#fff;color:var(--ciruela)!important;background:#fff}
-.franja .btn:hover{background:var(--blush-2)}
-footer{padding:36px 0 calc(110px + env(safe-area-inset-bottom));background:var(--blush);text-align:center;font-size:.9rem}
-footer .nombre{font:italic 600 2rem/1.1 var(--serif)}
-footer ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:14px 0 0;padding:0}
-footer li a{display:inline-block;padding:6px 0;color:var(--ciruela);text-decoration:none}
+/* Pie en columnas */
+footer{background:var(--blush);padding:24px 0 calc(150px + env(safe-area-inset-bottom));text-align:center;font-size:.9rem}
+.columnas{display:grid;gap:32px}
+@media (min-width:760px){.columnas{grid-template-columns:repeat(3,1fr);text-align:left}}
+.rotulo{margin-bottom:12px;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--frambuesa-osc)}
+footer .nombre{font:italic 500 2rem/1.1 var(--serif)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:3px 0;color:var(--ciruela);text-decoration:none}
 footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
-.copy{margin-top:18px;color:var(--ciruela-suave);font-size:.82rem}
+.redes{display:flex;justify-content:inherit;gap:20px;margin-top:12px!important}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--champan);text-align:center;color:var(--ciruela-suave)}
+.credito{margin-top:6px;font-size:.78rem;text-align:center;color:var(--ciruela-suave)}
 
-.flota{position:fixed;z-index:50;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 6px 20px rgba(43,35,38,.22);transition:transform .16s ease-out}
+.flota{position:fixed;z-index:50;right:calc(16px + env(safe-area-inset-right));bottom:calc(var(--flota-base,80px) + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;box-shadow:0 6px 20px rgba(43,35,38,.22);transition:transform .16s ease-out}
 .flota:hover{transform:translateY(-2px)}
 .flota:active{transform:scale(.95)}
 .flota svg{width:30px;height:30px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.23,1,.32,1)}
+  .reveal.visto{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
 <svg hidden xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-tijeras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
-  <symbol id="i-giro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
 </svg>
 
@@ -262,7 +310,7 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
 
 <header>
   <div class="wrap cab">
-    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#i-tijeras"/></svg><span data-nombre>Tu Peluquería</span></a>
+    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#i-tijeras"/></svg><span data-biz-name>Tu Peluquería</span></a>
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="#servicios">Servicios</a></li>
@@ -271,27 +319,31 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
         <li><a href="#ubicacion">Ubicación</a></li>
       </ul>
     </nav>
-    <a class="btn btn-1" data-wa href="#reservar">WhatsApp</a>
+    <div class="caja-wa"><a class="btn btn-1" data-wa href="#cita">WhatsApp</a></div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </header>
 
+<a class="pestana" data-wa href="#cita">Pide<br>tu cita</a>
+
 <main id="contenido" tabindex="-1">
-<noscript><p class="wrap" style="padding-top:120px">Esta demo necesita JavaScript para mostrar los servicios y el reservador.</p></noscript>
 
 <section class="hero" id="inicio" aria-labelledby="h-inicio">
+  <picture>
+    <source media="(max-width:859px)" srcset="assets/img/portada-movil-720.webp 720w, assets/img/portada-movil-1080.webp 1080w" sizes="100vw" width="1080" height="960">
+    <img src="assets/img/portada-modelo-1600.webp" srcset="assets/img/portada-modelo-1200.webp 1200w, assets/img/portada-modelo-1600.webp 1600w, assets/img/portada-modelo-2200.webp 2200w" sizes="60vw" width="1600" height="1067" fetchpriority="high" alt="Mujer con melena larga y ondulada (imagen de referencia)">
+  </picture>
+  <p class="referencia">Imagen de referencia</p>
+  <svg class="hilos" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 300C240 190 430 390 720 290S1180 130 1460 230"/><path d="M-20 340C300 260 520 420 800 330S1200 200 1460 290"/><path d="M-20 260C200 200 480 330 760 250S1220 90 1460 160"/></svg>
   <div class="wrap">
-    <div class="hero-foto">
-      <img id="hero-img" src="assets/img/peluqueria/hero.webp" srcset="assets/img/peluqueria/hero-640.webp 640w, assets/img/peluqueria/hero.webp 1200w" sizes="(min-width:860px) 40vw, 90vw" width="1200" height="1500" fetchpriority="high" alt="Imagen de ejemplo: recogido ondulado en la peluquería">
-    </div>
     <div class="panel">
-      <p class="etiqueta" id="etiqueta">Peluquería · Cita online</p>
-      <h1 id="h-inicio"></h1>
-      <p class="sub" id="sub"></p>
+      <p class="etiqueta">Peluquería · Cita online</p>
+      <h1 id="h-inicio">Cortes, color y peinados <em>a tu medida</em></h1>
+      <p class="sub">Corte, color, peinados y recogidos con trato cercano y precios claros.</p>
       <div class="botones">
-        <a class="btn btn-1" href="#reservar">Pide tu cita</a>
+        <a class="btn btn-1" data-wa href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pide tu cita por WhatsApp</a>
         <a class="btn btn-2" href="#servicios">Ver servicios y precios</a>
       </div>
       <p class="estado" id="estado" hidden><i aria-hidden="true"></i><span></span></p>
@@ -299,37 +351,78 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
   </div>
 </section>
 
+<div class="onda" style="--de:transparent;--a:var(--crema);--t:24s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
+
 <section class="presenta" aria-labelledby="h-presenta">
   <div class="wrap">
-    <div class="titulo">
-      <h2 id="h-presenta"><span data-nombre>Tu Peluquería</span></h2>
-      <p id="intro"></p>
+    <div class="titulo reveal">
+      <h2 id="h-presenta"><span data-biz-name>Tu Peluquería</span></h2>
+      <p>Corte, color, peinados y tratamientos con tiempo para ti. Cuéntanos qué te apetece y lo vemos juntas, con precios claros desde el primer momento.</p>
     </div>
   </div>
 </section>
 
-<section id="servicios" aria-labelledby="h-servicios">
+<div class="onda inversa" style="--de:var(--crema);--a:var(--blush);--t:28s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
+
+<section class="blush" id="servicios" aria-labelledby="h-servicios">
   <div class="wrap">
-    <div class="titulo"><h2 id="h-servicios">Servicios y <em>precios</em></h2><p>Toca una tarjeta para girarla y ver los precios.</p></div>
-    <div class="tarjetas" id="tarjetas"></div>
-    <p class="nota">Precios de ejemplo: cada negocio pone los suyos.</p>
+    <div class="titulo reveal">
+      <h2 id="h-servicios">Servicios y <em>precios</em></h2>
+    </div>
+    <p class="rotulo-ej">Precios de ejemplo</p>
+    <div class="tarjetas">
+      <article class="tarjeta reveal">
+        <h3>Corte y peinado</h3>
+        <ul class="precios" data-cat="0"></ul>
+      </article>
+      <article class="tarjeta reveal">
+        <h3>Color y mechas</h3>
+        <ul class="precios" data-cat="1"></ul>
+      </article>
+      <article class="tarjeta reveal">
+        <h3>Tratamientos y recogidos</h3>
+        <ul class="precios" data-cat="2"></ul>
+      </article>
+    </div>
+    <p class="nota">Precios de ejemplo: cada peluquería pone los suyos. Normalmente incluyen lavado y productos básicos; el precio final puede variar según la longitud del cabello.</p>
+    <p class="otro">¿Buscas otro servicio? <a data-wa href="#cita">Consúltanoslo por WhatsApp</a></p>
   </div>
 </section>
 
-<section class="blush" id="galeria" aria-labelledby="h-galeria">
-  <div class="titulo wrap"><h2 id="h-galeria">Nuestra <em>galería</em></h2></div>
-  <ul class="galeria" id="galeria-lista"></ul>
+<div class="onda" style="--de:var(--blush);--a:var(--crema);--t:22s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
+
+<section id="galeria" aria-labelledby="h-galeria">
+  <div class="titulo reveal wrap"><h2 id="h-galeria">Nuestra <em>galería</em></h2></div>
+    <ul class="galeria">
+      <li class="reveal"><a href="assets/img/galeria-1-800.webp">
+        <img src="assets/img/galeria-1-440.webp" srcset="assets/img/galeria-1-440.webp 440w, assets/img/galeria-1-800.webp 800w" sizes="(min-width:860px) 50vw, 100vw" width="440" height="587" loading="lazy" decoding="async" alt="Recogido elegante con mechones sueltos"><span aria-hidden="true">Recogido</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-2-800.webp">
+        <img src="assets/img/galeria-2-440.webp" srcset="assets/img/galeria-2-440.webp 440w, assets/img/galeria-2-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Melena larga con ondas suaves"><span aria-hidden="true">Ondas suaves</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-3-800.webp">
+        <img src="assets/img/galeria-3-440.webp" srcset="assets/img/galeria-3-440.webp 440w, assets/img/galeria-3-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Cabello con balayage en tonos dorados"><span aria-hidden="true">Color y balayage</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-4-800.webp">
+        <img src="assets/img/galeria-4-440.webp" srcset="assets/img/galeria-4-440.webp 440w, assets/img/galeria-4-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Corte de pelo en un salón luminoso"><span aria-hidden="true">Corte</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-5-800.webp">
+        <img src="assets/img/galeria-5-440.webp" srcset="assets/img/galeria-5-440.webp 440w, assets/img/galeria-5-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Tijeras y peine sobre una superficie clara"><span aria-hidden="true">Tijeras y peine</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-6-800.webp">
+        <img src="assets/img/galeria-6-440.webp" srcset="assets/img/galeria-6-440.webp 440w, assets/img/galeria-6-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Secado y peinado con secador y cepillo"><span aria-hidden="true">Secado</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-7-800.webp">
+        <img src="assets/img/galeria-7-440.webp" srcset="assets/img/galeria-7-440.webp 440w, assets/img/galeria-7-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Interior de un salón de peluquería luminoso"><span aria-hidden="true">Nuestro salón</span></a></li>
+      <li class="reveal"><a href="assets/img/galeria-8-800.webp">
+        <img src="assets/img/galeria-8-440.webp" srcset="assets/img/galeria-8-440.webp 440w, assets/img/galeria-8-800.webp 800w" sizes="(min-width:860px) 25vw, 50vw" width="440" height="587" loading="lazy" decoding="async" alt="Detalle de una trenza en el cabello"><span aria-hidden="true">Detalle trenzado</span></a></li>
+    </ul>
   <p class="pie-galeria">Imágenes de ejemplo</p>
 </section>
 
-<section id="reservar" aria-labelledby="h-res">
-  <div class="wrap">
-    <div class="titulo"><h2 id="h-res">Pide tu <em>cita</em></h2><p>Elige servicio, día y hora en cuatro pasos. <strong>Demo: disponibilidad de ejemplo.</strong></p></div>
-    <div class="rv">
-      <ol class="pasos" id="pasos" aria-label="Pasos de la reserva">
-        <li>Servicio</li><li>Día</li><li>Hora</li><li>Tus datos</li>
-      </ol>
-      <p class="sr" id="rv-live" aria-live="polite"></p>
+<div class="onda inversa" style="--de:var(--crema);--a:var(--blush);--t:26s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
+
+<section class="blush cita" id="cita" aria-labelledby="h-cita">
+  <div class="wrap caja reveal">
+    <div class="texto">
+      <h2 id="h-cita">Pide tu <em>cita</em></h2>
+      <p class="intro">Elige servicio, día y hora en cuatro pasos. <strong>Demo: disponibilidad de ejemplo.</strong></p>
+      <ol class="pasos" id="pasos" aria-label="Pasos de la reserva"><li>Servicio</li><li>Día</li><li>Hora</li><li>Tus datos</li></ol>
+      <p class="sr" id="rv-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
       <form id="rv-form" novalidate>
         <div class="paso" data-p="1"><h3 tabindex="-1">Elige tu servicio</h3><div id="rv-serv"></div></div>
         <div class="paso" data-p="2" hidden><h3 tabindex="-1">Elige el día</h3><p class="ayuda">Próximos 21 días. Los días cerrados aparecen tachados.</p><div class="opciones" id="rv-dias" role="radiogroup" aria-label="Día"></div></div>
@@ -350,206 +443,281 @@ footer li a:hover{color:var(--frambuesa-osc);text-decoration:underline}
       </form>
       <div id="rv-done" tabindex="-1" hidden></div>
     </div>
+    <div class="accion">
+      <p>¿Prefieres escribirnos?</p>
+      <a class="btn" data-wa href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp</a>
+      <p class="tel">Teléfono: <a data-tel href="#">&nbsp;</a></p>
+    </div>
   </div>
 </section>
 
-<section class="blush" id="resenas" aria-labelledby="h-resenas">
+<div class="onda" style="--de:var(--blush);--a:var(--crema);--t:30s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
+
+<section id="resenas" aria-labelledby="h-resenas">
   <div class="wrap">
-    <div class="titulo"><h2 id="h-resenas">Lo que dicen <em>nuestras clientas</em></h2></div>
+    <div class="titulo reveal">
+      <h2 id="h-resenas">Lo que dicen <em>nuestras clientas</em></h2>
+      <p>Opiniones de ejemplo, para que veas cómo se mostrarían las de tus clientas.</p>
+    </div>
     <div class="rejilla" id="lista-resenas"></div>
+  </div>
+</section>
+
+<section id="equipo" aria-labelledby="h-equipo" hidden>
+  <div class="wrap">
+    <div class="titulo"><h2 id="h-equipo">Nuestro <em>equipo</em></h2></div>
+    <div class="rejilla" id="lista-equipo"></div>
   </div>
 </section>
 
 <section id="ubicacion" aria-labelledby="h-ubicacion">
   <div class="wrap">
-    <div class="titulo"><h2 id="h-ubicacion">Ubicación y <em>horario</em></h2></div>
+    <div class="titulo reveal"><h2 id="h-ubicacion">Ubicación y <em>horario</em></h2></div>
     <div class="ubi">
-      <div>
-        <address id="direccion" hidden></address>
+      <div class="reveal">
         <div class="caja-horario">
-          <table>
-            <caption>Horario de ejemplo</caption>
-            <tbody id="horario"></tbody>
-          </table>
+        <table>
+          <caption id="cap-horario">Horario</caption>
+          <tbody id="horario"><tr><th scope="row">Horario</th><td>Consultar</td></tr></tbody>
+        </table>
         </div>
-        <p class="aviso">Horario de ejemplo: cada negocio pone el suyo.</p>
+        <p class="aviso" id="aviso-horario" hidden></p>
       </div>
-      <div class="mapa" id="mapa"><svg aria-hidden="true"><use href="#i-pin"/></svg><p id="mapa-txt">Aquí aparecería el mapa y la dirección de tu negocio</p></div>
+      <div class="contacto-card reveal">
+        <p class="etiqueta" id="dir-etiqueta">Dirección de ejemplo</p>
+        <address id="direccion" style="margin:0"><span data-cfg="address">Calle de Ejemplo, 12 · Tu ciudad</span></address>
+        <p>Teléfono: <a data-tel href="#">&nbsp;</a></p>
+        <a class="btn btn-1" data-wa href="#cita"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+        <a class="btn btn-2" id="como-llegar" target="_blank" rel="noopener" href="#" hidden>Cómo llegar</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<aside class="franja" id="franja" aria-label="Sobre esta demo" hidden>
-  <div class="wrap">
-    <p>Demo creada por MedElite IA. Además de la web, podemos atender a tus clientas por WhatsApp: citas, recordatorios y seguimiento. <a id="mas-info" href="#">Más info</a></p>
-    <a class="btn" id="demo-btn" href="#" target="_blank" rel="noopener">Reservar demo gratuita</a>
-  </div>
-</aside>
+<div class="onda inversa" style="--de:var(--crema);--a:var(--blush);--t:24s" aria-hidden="true"><svg viewBox="0 0 2880 100" preserveAspectRatio="none"><path class="relleno" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55V100H0Z"/><path class="linea" d="M0 55C180 21 540 21 720 55S1260 89 1440 55S1980 21 2160 55S2700 89 2880 55"/><path class="linea2" d="M0 42C180 14 540 14 720 42S1260 70 1440 42S1980 14 2160 42S2700 70 2880 42"/><path class="linea3" d="M0 50C180 74 540 74 720 50S1260 26 1440 50S1980 74 2160 50S2700 26 2880 50"/></svg></div>
 
 <footer>
   <div class="wrap">
-    <p class="nombre" data-nombre>Tu Peluquería</p>
-    <ul>
-      <li><a href="#servicios">Servicios y precios</a></li>
-      <li><a href="#galeria">Galería</a></li>
-      <li><a href="#reservar">Pide tu cita</a></li>
-      <li><a href="#ubicacion">Ubicación y horario</a></li>
-    </ul>
-    <p class="copy" id="pie-contacto" hidden></p>
-    <p class="copy">© <span id="anio"></span> <span data-nombre>Tu Peluquería</span><span id="pie-demo"> · Web de ejemplo</span></p>
+    <div class="columnas">
+      <div>
+        <p class="nombre" data-biz-name>Tu Peluquería</p>
+        <ul class="redes" id="redes" hidden></ul>
+      </div>
+      <div>
+        <p class="rotulo">Información</p>
+        <ul>
+          <li><a href="#servicios">Servicios y precios</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#ubicacion">Ubicación y horario</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">Contacto</p>
+        <p><span data-cfg="address">Calle de Ejemplo, 12 · Tu ciudad</span></p>
+        <p><a data-tel href="#">&nbsp;</a></p>
+      </div>
+    </div>
+    <p class="copy">© <span id="anio"></span> <span data-biz-name>Tu Peluquería</span></p>
+    <p class="credito" id="credito" hidden></p>
   </div>
 </footer>
 
-<a class="flota" data-wa href="#reservar" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="flota" data-wa href="#cita" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <dialog id="visor" aria-label="Foto ampliada">
-  <figure><img alt="" width="900" height="1125"><figcaption aria-live="polite"></figcaption></figure>
+  <figure><img alt="" width="800" height="1067"><figcaption aria-live="polite"></figcaption></figure>
   <button class="lb lb-x" type="button" data-lb="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button class="lb lb-a" type="button" data-lb="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <button class="lb lb-s" type="button" data-lb="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </dialog>
 
 <script>
-/* ===== AJUSTES: cambia solo este bloque para reutilizar la web ===== */
+/* ===== DATOS DEL NEGOCIO: cambia solo este bloque para reutilizar la web ===== */
 const CONFIG = {
-  /* true = demo de MedElite IA (CTAs a Rafa, reserva de prueba, franja inferior).
-     false = web real del salón: CTAs y reserva al WhatsApp del salón (CONFIG.salon). */
+  /* true  = demo de MedElite IA: los CTA abren WhatsApp con Rafa y aparece la franja «Demo creada por MedElite IA».
+     false = web real del salón: los CTA van al WhatsApp de CONFIG.salon y la franja desaparece. */
   demo: true,
-  /* Contacto de MedElite IA: el único sitio donde aparece este número */
-  contact: { whatsapp: "34694262425", display: "694 26 24 25" },
-  /* Página de MedElite IA a la que lleva «Reservar demo gratuita» y «Más info», por sector */
-  demoUrl: "https://www.medeliteia.com/salones-de-belleza#reserva",
-  moreInfoUrl: "https://www.medeliteia.com/centros-de-estetica",
-  demoUrlBySector: { belleza: "https://www.medeliteia.com/centros-de-estetica#reserva" },
-  moreInfoUrlBySector: { peluqueria: "https://www.medeliteia.com/salones-de-belleza" },
-  /* Datos del salón (solo cuando demo = false). whatsapp en formato internacional sin +, p. ej. "34600000000" */
-  salon: { whatsapp: "", display: "", address: "" },
-  privacyUrl: "",        /* si tiene valor y demo = false, el reservador pide aceptar la privacidad */
-  bookingWebhook: "",    /* opcional: URL a la que se envía (POST JSON) cada reserva; sin claves en el código */
+  /* Contacto de MedElite IA: único sitio donde está este número */
+  contact: { whatsapp: "34694262425", display: "694 26 24 25", message: "Hola Rafa, he visto la demo de {NOMBRE} y me gustaría una web así para mi negocio" },
+  /* Datos del salón (demo = false). whatsapp en formato internacional sin +, p. ej. "34600000000" */
+  salon: {
+    whatsapp: "", display: "", address: "", mapsQuery: "",
+    message: "Hola, me gustaría pedir cita en {NOMBRE}. ¿Qué disponibilidad tenéis?"
+  },
+  name: "Tu Peluquería",
+  exampleAddress: "Calle de Ejemplo, 12 · Tu ciudad",
+  privacyUrl: "",       /* con valor y demo = false: el reservador pide aceptar la privacidad */
+  bookingWebhook: "",   /* opcional: URL que recibe un POST JSON por reserva */
   timeZone: "Europe/Madrid",
   daysAhead: 21,
   slotMinutes: 30,
-  /* 0 = domingo. Tramos ["apertura","cierre"]; [] = cerrado. Horario de EJEMPLO */
+  /* 0 = domingo. Cada día: lista de tramos ["apertura","cierre"]; [] = cerrado */
   hours: {
     0: [],
-    1: [["10:00","20:00"]], 2: [["10:00","20:00"]], 3: [["10:00","20:00"]],
-    4: [["10:00","20:00"]], 5: [["10:00","20:00"]],
+    1: [],
+    2: [["10:00","19:00"]],
+    3: [["10:00","14:00"]],
+    4: [["10:00","19:00"]],
+    5: [["10:00","14:00"]],
     6: [["10:00","14:00"]]
-  }
-};
-
-/* Contenido por sector (precios y reseñas de EJEMPLO) */
-const SECTORS = {
-  peluqueria: {
-    kind: "Peluquería", defaultName: "Tu Peluquería", folder: "assets/img/peluqueria/",
-    etiqueta: "Peluquería · Cita online",
-    h1: ["Cortes, color y peinados ", "a tu medida", ""],
-    sub: "Corte, color, peinados y recogidos con trato cercano y precios claros.",
-    intro: "Un lugar para cuidar tu pelo con tiempo y sin prisas. Cuéntanos qué te apetece y lo vemos juntas.",
-    heroAlt: "Imagen de ejemplo: recogido ondulado en la peluquería",
-    cats: [
-      { title: "Corte y peinado", alt: "Imagen de ejemplo: corte y peinado", items: [["Corte señora","18 €"],["Corte caballero","12 €"],["Corte niño","10 €"],["Lavado y peinado","15 €"]] },
-      { title: "Color y mechas", alt: "Imagen de ejemplo: color y mechas", items: [["Tinte","desde 30 €"],["Mechas","desde 50 €"],["Balayage","desde 80 €"],["Matiz y tono","25 €"],["Retoque de raíz","28 €"]] },
-      { title: "Tratamientos y recogidos", alt: "Imagen de ejemplo: tratamientos y recogidos", items: [["Hidratación","20 €"],["Tratamiento de queratina","desde 45 €"],["Mascarilla con calor","12 €"],["Semirrecogido","25 €"],["Recogido","35 €"]] }
-    ],
-    gallery: [
-      ["Recogido ondulado","Imagen de ejemplo: recogido ondulado con trenzas"],["Ondas suaves","Imagen de ejemplo: melena con ondas suaves"],
-      ["Color luminoso","Imagen de ejemplo: color y mechas luminosas"],["Corte","Imagen de ejemplo: corte de pelo"],
-      ["Tijeras y peine","Imagen de ejemplo: detalle de tijeras y peine"],["Secado","Imagen de ejemplo: secador y cepillo"],
-      ["Nuestro salón","Imagen de ejemplo: interior de la peluquería"],["Detalle trenzado","Imagen de ejemplo: detalle de un peinado trenzado"]
-    ],
-    reviews: [
-      ["Nombre de la clienta","Me hicieron un recogido precioso y el trato fue muy cercano. Repetiré seguro.",5],
-      ["Nombre de la clienta","Salí con el color que quería y sin esperas. Muy a gusto.",5]
-    ]
   },
-  belleza: {
-    kind: "Centro de belleza", defaultName: "Tu Centro de Belleza", folder: "assets/img/belleza/",
-    etiqueta: "Centro de belleza · Cita online",
-    h1: ["Cuidado facial, depilación y manos ", "con calma", ""],
-    sub: "Tratamientos de belleza con trato cercano, tiempo para ti y precios claros.",
-    intro: "Un rato para ti en un ambiente tranquilo. Cuéntanos qué necesitas y te explicamos cada paso.",
-    heroAlt: "Imagen de ejemplo: cuidado facial en cabina",
-    cats: [
-      { title: "Facial", alt: "Imagen de ejemplo: tratamiento facial", items: [["Limpieza facial","40 €"],["Hidratación facial","35 €"],["Masaje facial","30 €"],["Contorno de ojos","25 €"]] },
-      { title: "Depilación", alt: "Imagen de ejemplo: depilación", items: [["Cejas","8 €"],["Labio superior","5 €"],["Axilas","10 €"],["Ingles","12 €"],["Piernas completas","28 €"]] },
-      { title: "Manos y pies", alt: "Imagen de ejemplo: manos y pies", items: [["Manicura","18 €"],["Manicura semipermanente","25 €"],["Pedicura","28 €"],["Pedicura semipermanente","35 €"],["Parafina para manos","15 €"]] }
-    ],
-    gallery: [
-      ["Cuidado facial","Imagen de ejemplo: limpieza facial"],["Manos cuidadas","Imagen de ejemplo: manicura"],
-      ["Ambiente de cabina","Imagen de ejemplo: cabina de tratamientos"],["Detalle de cabina","Imagen de ejemplo: toallas y velas en cabina"],
-      ["Productos","Imagen de ejemplo: productos de cuidado sin marca"],["Esmaltes","Imagen de ejemplo: esmaltes de uñas"],
-      ["Pedicura","Imagen de ejemplo: cuidado de pies"],["Relax","Imagen de ejemplo: ambiente tranquilo"]
-    ],
-    reviews: [
-      ["Nombre de la clienta","Un ambiente muy tranquilo y me explicaron todo con calma. Volveré.",5],
-      ["Nombre de la clienta","Manicura impecable y trato muy amable.",5]
-    ]
-  }
+  /* Aviso bajo el horario; vacío = no se muestra */
+  hoursNote: "",
+  credit: "Demo creada por MedElite IA",
+  floatBottom: 16
 };
+/* Servicios y precios de EJEMPLO (alimentan las tarjetas y el reservador) */
+const CATALOGO = [
+  { title: "Corte y peinado", items: [["Corte señora","18 €"],["Corte caballero","12 €"],["Corte de niño","10 €"],["Lavado y peinado","15 €"],["Peinado de fiesta","25 €"]] },
+  { title: "Color y mechas", items: [["Tinte","desde 30 €"],["Mechas","desde 50 €"],["Balayage","desde 80 €"],["Matiz y tono","25 €"],["Retoque de raíz","28 €"]] },
+  { title: "Tratamientos y recogidos", items: [["Hidratación","20 €"],["Tratamiento de queratina","desde 45 €"],["Mascarilla con calor","12 €"],["Semirrecogido","25 €"],["Recogido","35 €"]] }
+];
+/* Se muestran solo si tienen datos reales */
+const REVIEWS = []; // { name: "Nombre de pila", text: "…", stars: 1-5 }
+/* SOLO PARA LA DEMO: opiniones inventadas, rotuladas como ejemplo. Desaparecen cuando REVIEWS tiene datos. */
+const SAMPLE_REVIEWS = [
+  { name: "Marta", text: "Me hicieron un recogido precioso y el trato fue muy cercano. Repetiré seguro.", stars: 5, sample: true },
+  { name: "Laura", text: "Salí con el color que quería y sin esperas. Muy a gusto.", stars: 5, sample: true },
+  { name: "Carmen", text: "Me explicaron los precios antes de empezar y el resultado fue justo lo que pedí.", stars: 4, sample: true }
+];
+const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp", alt: "…" }
+const SOCIAL = {};  // { instagram: "https://…", facebook: "https://…", tiktok: "https://…" }
 
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-  const params = new URLSearchParams(location.search);
+  const el = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
   document.documentElement.classList.add("js");
 
-  /* ---- Sector y nombre (siempre con textContent) ---- */
-  const sKey = (params.get("s") || "").toLowerCase() === "belleza" ? "belleza" : "peluqueria";
-  const S = SECTORS[sKey];
-  const custom = Array.from((params.get("c") || "").replace(/[<>]/g, "").trim()).slice(0, 60).join("").trim();
-  const NAME = custom || S.defaultName;
+  /* ---- Nombre activo (?c=) y modo ---- */
+  const param = new URLSearchParams(location.search).get("c");
+  const custom = param
+    ? Array.from(param.replace(/[<>]/g, "").trim()).slice(0, 60).join("").trim()
+    : "";
+  const name = custom || CONFIG.name;
   const DEMO = CONFIG.demo;
-  const waNumber = DEMO ? CONFIG.contact.whatsapp : CONFIG.salon.whatsapp;
+  const title = `${name} · Peluquería`;
+  const contact = DEMO ? CONFIG.contact : CONFIG.salon;
+  const waNumber = contact.whatsapp;
   const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+  const hello = (DEMO ? CONFIG.contact.message : CONFIG.salon.message).replace("{NOMBRE}", () => name);
+  const address = DEMO || !CONFIG.salon.address ? CONFIG.exampleAddress : CONFIG.salon.address;
 
-  document.title = `${NAME} · ${S.kind}`;
-  $('meta[property="og:title"]').content = document.title;
-  $$("[data-nombre]").forEach(n => n.textContent = NAME);
-  $("#anio").textContent = new Date().getFullYear();
-  $("#etiqueta").textContent = S.etiqueta;
-  const h1 = $("#h-inicio");
-  h1.append(S.h1[0], Object.assign(el("em"), { textContent: S.h1[1] }), S.h1[2]);
-  $("#sub").textContent = S.sub;
-  $("#intro").textContent = S.intro;
+  document.title = title;
+  $('meta[property="og:title"]').content = title;
+  $('meta[name="description"]').content = `${name}: demo de web para peluquerías creada por MedElite IA.`;
+  $$("[data-biz-name]").forEach(n => n.textContent = name);
 
-  /* ---- Imágenes del hero según sector ---- */
-  const imgSet = (img, base, wSmall) => {
-    img.src = `${S.folder}${base}.webp`;
-    img.srcset = `${S.folder}${base}-${wSmall}.webp ${wSmall}w, ${S.folder}${base}.webp ${wSmall === 640 ? 1200 : 900}w`;
-  };
-  if (sKey !== "peluqueria") { imgSet($("#hero-img"), "hero", 640); }
-  $("#hero-img").alt = S.heroAlt;
-
-  /* ---- CTAs ---- */
-  const hello = DEMO
-    ? `Hola Rafa, he visto la demo de la web de ${NAME} y me gustaría saber más`
-    : `Hola, me gustaría pedir cita en ${NAME}.`;
+  /* ---- Datos de contacto ---- */
+  $$("[data-cfg]").forEach(n => n.textContent = address);
   $$("[data-wa]").forEach(a => {
     if (!waNumber) { a.hidden = true; return; }
     a.href = waLink(waNumber, hello); a.target = "_blank"; a.rel = "noopener";
   });
-  if (DEMO) {
-    $("#franja").hidden = false;
-    $("#demo-btn").href = CONFIG.demoUrlBySector[sKey] || CONFIG.demoUrl;
-    $("#mas-info").href = CONFIG.moreInfoUrlBySector[sKey] || CONFIG.moreInfoUrl;
-  } else {
-    $("#pie-demo").hidden = true;
-    if (CONFIG.salon.display) { const p = $("#pie-contacto"); p.textContent = `Teléfono: ${CONFIG.salon.display}`; p.hidden = false; }
-    if (CONFIG.salon.address) {
-      $("#direccion").textContent = CONFIG.salon.address; $("#direccion").hidden = false;
-      $("#mapa-txt").textContent = "";
-      const a = el("a", "Cómo llegar", "btn btn-1");
-      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.salon.address);
-      a.target = "_blank"; a.rel = "noopener"; $("#mapa").append(a);
+  $$("[data-tel]").forEach(a => {
+    if (!contact.display) { a.closest("p").hidden = true; return; }
+    a.href = `tel:+${contact.whatsapp}`; a.textContent = contact.display;
+  });
+  if (!DEMO && CONFIG.salon.address) {
+    $("#dir-etiqueta").textContent = "Dónde estamos";
+    if (CONFIG.salon.mapsQuery) {
+      const a = $("#como-llegar");
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.salon.mapsQuery).replace(/%20/g, "+");
+      a.hidden = false;
     }
   }
+  $("#anio").textContent = new Date().getFullYear();
+  if (DEMO && CONFIG.credit) { $("#credito").textContent = CONFIG.credit; $("#credito").hidden = false; }
+  if (CONFIG.hoursNote) { $("#aviso-horario").textContent = CONFIG.hoursNote; $("#aviso-horario").hidden = false; }
+  if (DEMO) $("#cap-horario").textContent = "Horario de ejemplo";
+  document.documentElement.style.setProperty("--flota-base", `${CONFIG.floatBottom}px`);
 
-  /* ---- Horario y estado (hora de Madrid) ---- */
+  /* ---- Tarjetas de precios ---- */
+  $$(".precios[data-cat]").forEach(ul => {
+    CATALOGO[Number(ul.dataset.cat)].items.forEach(([n, p]) => {
+      const li = el("li"); li.append(el("span", n), el("b", p)); ul.append(li);
+    });
+  });
+
+  /* ---- Horario y estado en hora de Madrid ---- */
   const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   const slotsText = s => s.length ? s.map(t => t.join("–")).join(" y ") : "Cerrado";
+  const now = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: CONFIG.timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { day: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), time: `${p.hour}:${p.minute}` };
+  };
+  const paintHours = () => {
+    const { day, time } = now();
+    const today = CONFIG.hours[day] || [];
+    const open = today.some(([a, b]) => time >= a && time < b);
+    const badge = $("#estado");
+    badge.classList.toggle("abierto", open);
+    $("span", badge).textContent = `${open ? "Abierto" : "Cerrado"} ahora · hoy ${today.length ? slotsText(today) : "cerrado"}`;
+    badge.hidden = false;
+    $("#horario").replaceChildren(...[1,2,3,4,5,6,0].map(d => {
+      const tr = el("tr"), th = el("th", DAYS[d]);
+      th.scope = "row";
+      if (d === day) { tr.className = "hoy"; tr.setAttribute("aria-current", "date"); th.append(el("small", "Hoy")); }
+      tr.append(th, el("td", slotsText(CONFIG.hours[d] || [])));
+      return tr;
+    }));
+  };
+  paintHours();
+  setInterval(paintHours, 60000);
+
+  /* ---- Bloques opcionales ---- */
+  const reviews = REVIEWS.length ? REVIEWS : SAMPLE_REVIEWS;
+  if (reviews.length) {
+    $("#lista-resenas").append(...reviews.map(r => {
+      const card = el("figure", "", "resena");
+      if (r.sample) card.append(el("p", "Ejemplo · no es una reseña real", "muestra"));
+      const n = Math.max(0, Math.min(5, Math.round(r.stars || 0)));
+      if (n) {
+        const s = el("div", "★".repeat(n) + "☆".repeat(5 - n), "estrellas");
+        s.setAttribute("role", "img");
+        s.setAttribute("aria-label", `${n} de 5 estrellas`);
+        card.append(s);
+      }
+      card.append(el("blockquote", r.text), el("figcaption", r.name));
+      return card;
+    }));
+    $("#resenas").hidden = false;
+  }
+  if (TEAM.length) {
+    $("#lista-equipo").append(...TEAM.map(p => {
+      const card = el("article", "", "persona");
+      if (p.photo) {
+        const box = el("div", "", "arco"), img = el("img");
+        Object.assign(img, { src: p.photo, alt: p.alt || p.name, loading: "lazy", decoding: "async", width: 440, height: 587 });
+        box.append(img); card.append(box);
+      }
+      card.append(el("h3", p.name));
+      if (p.role) card.append(el("p", p.role));
+      return card;
+    }));
+    $("#equipo").hidden = false;
+  }
+  const networks = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
+  const links = Object.entries(SOCIAL).filter(([, url]) => /^https:\/\//.test(url));
+  if (links.length) {
+    $("#redes").append(...links.map(([k, url]) => {
+      const li = el("li"), a = el("a", networks[k] || k);
+      Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
+      li.append(a); return li;
+    }));
+    $("#redes").hidden = false;
+  }
+
+  /* ---- Reservador (disponibilidad simulada) ---- */
   const nowMadrid = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
       timeZone: CONFIG.timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
@@ -557,93 +725,7 @@ const SECTORS = {
     return { today: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
   };
   const dowOf = ds => { const [y, m, d] = ds.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
-  const paintHours = () => {
-    const { today, time } = nowMadrid(), day = dowOf(today);
-    const hrs = CONFIG.hours[day] || [];
-    const open = hrs.some(([a, b]) => time >= a && time < b);
-    const badge = $("#estado");
-    badge.classList.toggle("abierto", open);
-    $("span", badge).textContent = `${open ? "Abierto" : "Cerrado"} ahora · hoy ${slotsText(hrs).toLowerCase()} (horario de ejemplo)`;
-    badge.hidden = false;
-    $("#horario").replaceChildren(...[1,2,3,4,5,6,0].map(d => {
-      const tr = el("tr"), th = el("th", DAYS[d]); th.scope = "row";
-      if (d === day) { tr.className = "hoy"; tr.setAttribute("aria-current", "date"); th.append(el("small", "Hoy")); }
-      tr.append(th, el("td", slotsText(CONFIG.hours[d] || [])));
-      return tr;
-    }));
-  };
-  paintHours(); setInterval(paintHours, 60000);
-
-  /* ---- Servicios: tarjetas que giran ---- */
-  const SERVICES = S.cats.flatMap((c, ci) => c.items.map((it, ii) => ({ id: `${ci}-${ii}`, cat: c.title, ci, name: it[0], price: it[1] })));
-  const giro = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<use href="#i-giro"/>'; return s; };
-  $("#tarjetas").append(...S.cats.map((c, i) => {
-    const n = i + 1, art = el("article", "", "flip"), inner = el("div", "", "flip-in");
-    const front = el("div", "", "face front"), back = el("div", "", "face back");
-    const btn = el("button", "", "front-btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false");
-    const foto = el("span", "", "foto"), img = el("img");
-    Object.assign(img, { src: `${S.folder}servicio-${n}.webp`, srcset: `${S.folder}servicio-${n}-480.webp 480w, ${S.folder}servicio-${n}.webp 900w`, sizes: "(min-width:900px) 30vw, 90vw", width: 480, height: 600, alt: c.alt, loading: "lazy", decoding: "async" });
-    foto.append(img);
-    const hint = el("span", "", "hint"); hint.append(giro(), "Toca para ver precios");
-    btn.append(foto, el("span", c.title, "nom"), hint);
-    front.append(btn);
-    const h3 = el("h3", c.title); h3.tabIndex = -1;
-    const ul = el("ul", "", "precios");
-    c.items.forEach(([nm, pr]) => { const li = el("li"); li.append(el("span", nm), el("b", pr)); ul.append(li); });
-    const res = el("a", "Reservar", "btn btn-1"); res.href = "#reservar"; res.dataset.cat = i;
-    const vol = el("button", "Volver a la foto", "volver"); vol.type = "button";
-    back.append(h3, ul, res, vol); back.inert = true;
-    const flip = on => {
-      art.classList.toggle("on", on); front.inert = on; back.inert = !on; btn.setAttribute("aria-expanded", on);
-      (on ? h3 : btn).focus({ preventScroll: true });
-    };
-    btn.addEventListener("click", () => flip(true));
-    vol.addEventListener("click", () => flip(false));
-    inner.append(front, back); art.append(inner);
-    return art;
-  }));
-
-  /* ---- Galería ---- */
-  $("#galeria-lista").append(...S.gallery.map(([cap, alt], i) => {
-    const n = i + 1, li = el("li"), a = el("a"), img = el("img");
-    a.href = `${S.folder}galeria-${n}.webp`;
-    Object.assign(img, { src: `${S.folder}galeria-${n}-480.webp`, srcset: `${S.folder}galeria-${n}-480.webp 480w, ${S.folder}galeria-${n}.webp 900w`, sizes: i === 0 ? "(min-width:860px) 50vw, 100vw" : "(min-width:860px) 25vw, 50vw", width: 480, height: 600, alt, loading: "lazy", decoding: "async" });
-    const sp = el("span", cap); sp.setAttribute("aria-hidden", "true");
-    a.append(img, sp); li.append(a); return li;
-  }));
-  const dlg = $("#visor"), photos = $$("#galeria-lista a");
-  if (typeof dlg.showModal === "function") {
-    let i = 0, opener;
-    const show = n => {
-      i = (n + photos.length) % photos.length;
-      const alt = $("img", photos[i]).alt, big = $("img", dlg);
-      big.src = photos[i].href; big.alt = alt;
-      $("figcaption", dlg).textContent = `${alt} (${i + 1} de ${photos.length})`;
-    };
-    photos.forEach((a, n) => a.addEventListener("click", e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault(); opener = a; show(n); dlg.showModal(); document.body.style.overflow = "hidden";
-    }));
-    dlg.addEventListener("click", e => {
-      const b = e.target.closest("[data-lb]");
-      if (b) b.dataset.lb === "x" ? dlg.close() : show(i + Number(b.dataset.lb));
-      else if (e.target.tagName !== "IMG") dlg.close();
-    });
-    dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
-    dlg.addEventListener("close", () => { document.body.style.overflow = ""; opener?.focus(); });
-  }
-
-  /* ---- Reseñas de ejemplo ---- */
-  $("#lista-resenas").append(...S.reviews.map(([who, text, stars]) => {
-    const card = el("figure", "", "resena");
-    card.append(el("p", "Ejemplo · no es una reseña real", "muestra"));
-    const st = el("div", "★".repeat(stars) + "☆".repeat(5 - stars), "estrellas");
-    st.setAttribute("role", "img"); st.setAttribute("aria-label", `${stars} de 5 estrellas`);
-    card.append(st, el("blockquote", text), el("figcaption", who));
-    return card;
-  }));
-
-  /* ---- Reservador ---- */
+  const SERVICES = CATALOGO.flatMap((c, ci) => c.items.map((it, ii) => ({ id: `${ci}-${ii}`, cat: c.title, ci, name: it[0], price: it[1] })));
   const form = $("#rv-form"), steps = $$(".paso", form), pasos = $$("#pasos li"), err = $("#rv-err");
   const live = $("#rv-live"), btnNext = $("#rv-next"), btnBack = $("#rv-back");
   const st = { step: 1, svc: null, date: null, time: null };
@@ -674,7 +756,7 @@ const SECTORS = {
     l.append(i, s); return l;
   };
   const renderServices = () => {
-    $("#rv-serv").replaceChildren(...S.cats.map((c, ci) => {
+    $("#rv-serv").replaceChildren(...CATALOGO.map((c, ci) => {
       const g = el("div", "", "grupo"), id = `g-${ci}`, lab = el("p", c.title); lab.id = id;
       g.setAttribute("role", "radiogroup"); g.setAttribute("aria-labelledby", id);
       const box = el("div", "", "opciones");
@@ -739,7 +821,7 @@ const SECTORS = {
     confirmBooking(n, p);
   });
   const confirmBooking = (n, p) => {
-    const data = { salon: NAME, servicio: st.svc.name, fecha: st.date, hora: st.time, nombre: n, telefono: p, origen: "web" };
+    const data = { salon: name, servicio: st.svc.name, fecha: st.date, hora: st.time, nombre: n, telefono: p, origen: "web" };
     if (CONFIG.bookingWebhook) {
       try { fetch(CONFIG.bookingWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(() => {}); } catch (_) { /* silencioso */ }
     }
@@ -767,29 +849,68 @@ const SECTORS = {
     form.hidden = true; done.hidden = false; done.focus();
     live.textContent = "Reserva enviada";
   };
-  /* Textos según modo */
   if (!DEMO && CONFIG.privacyUrl) { $("#rv-priv-link").href = CONFIG.privacyUrl; $("#rv-priv-box").hidden = false; }
-  if (!DEMO) $("#rv-demo-nota").textContent = "";
+  if (!DEMO) { $("#rv-demo-nota").textContent = ""; $(".cita .intro").textContent = "Elige servicio, día y hora en cuatro pasos y confírmalo por WhatsApp."; }
   else if (CONFIG.bookingWebhook) $("#rv-demo-nota").textContent = "Demo: disponibilidad de ejemplo.";
-  if (!DEMO) $("#h-res + p").textContent = "Elige servicio, día y hora en cuatro pasos y confírmalo por WhatsApp.";
   renderServices(); go(1, false);
-  /* «Reservar» de una tarjeta: preselecciona el primer servicio de esa categoría */
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a[data-cat]"); if (!a) return;
-    const first = SERVICES.find(s => s.ci === Number(a.dataset.cat));
-    st.svc = first; renderServices(); go(1, false);
-    setTimeout(() => $("#rv-serv input:checked")?.focus({ preventScroll: true }), 400);
-  });
 
-  /* ---- Cabecera y menú móvil ---- */
+  /* ---- Cabecera sólida al bajar ---- */
   const solid = () => $("header").classList.toggle("solida", scrollY > 20);
-  addEventListener("scroll", solid, { passive: true }); solid();
+  addEventListener("scroll", solid, { passive: true });
+  solid();
+
+  /* ---- Menú móvil ---- */
   const burger = $(".burger"), menu = $("#menu");
-  const setMenu = open => { menu.classList.toggle("abierto", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); };
+  const setMenu = open => {
+    menu.classList.toggle("abierto", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
   burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
   menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("abierto")) { setMenu(false); burger.focus(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("abierto")) { setMenu(false); burger.focus(); }
+  });
   document.addEventListener("click", e => { if (!e.target.closest("header")) setMenu(false); });
+  $("header").addEventListener("focusout", e => {
+    if (e.relatedTarget && !e.relatedTarget.closest("header")) setMenu(false);
+  });
+
+  /* ---- Visor de fotos ---- */
+  const dlg = $("#visor"), photos = $$(".galeria a");
+  if (typeof dlg.showModal === "function") {
+    let i = 0, opener;
+    const show = n => {
+      i = (n + photos.length) % photos.length;
+      const alt = $("img", photos[i]).alt;
+      const big = $("img", dlg);
+      big.src = photos[i].href; big.alt = alt;
+      $("figcaption", dlg).textContent = `${alt} (${i + 1} de ${photos.length})`;
+    };
+    photos.forEach((a, n) => a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); opener = a; show(n); dlg.showModal();
+      document.body.style.overflow = "hidden";
+    }));
+    dlg.addEventListener("click", e => {
+      const b = e.target.closest("[data-lb]");
+      if (b) b.dataset.lb === "x" ? dlg.close() : show(i + Number(b.dataset.lb));
+      else if (e.target.tagName !== "IMG") dlg.close();
+    });
+    dlg.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
+    });
+    dlg.addEventListener("close", () => { document.body.style.overflow = ""; opener?.focus(); });
+  }
+
+  /* ---- Aparición suave ---- */
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -40px" });
+    $$(".reveal").forEach(n => io.observe(n));
+  } else $$(".reveal").forEach(n => n.classList.add("visto"));
 })();
 </script>
 </body>

@@ -1,17 +1,18 @@
 # Créditos de imágenes
 
-Estado: **ilustraciones propias de MedElite IA** (estilo editorial plano, paleta de la demo). No son fotos ni reproducen obra de terceros: sin autor externo y sin licencia que atribuir.
-
-Se generan con código (`tools/generar-ilustraciones.mjs`) y se convierten a WebP con `tools/procesar-imagenes.mjs`. Los PNG intermedios van a `originales/` (fuera de git).
+Estado actual: **placeholders** (degradados crema/blush) en `galeria-1..8-{440,800}.webp` y en `portada-*`.
+Sustitúyelos con el mismo nombre. Registra aquí cada foto real (archivo, autor, URL, licencia).
 
 | Archivo | Autor | URL | Licencia |
 |---|---|---|---|
-| peluqueria/hero, servicio-1..3, galeria-1..8 (+ variantes -640 / -480) | MedElite IA (ilustración propia) | — | Uso libre dentro de MedElite IA |
-| belleza/hero, servicio-1..3, galeria-1..8 (+ variantes -640 / -480) | MedElite IA (ilustración propia) | — | Uso libre dentro de MedElite IA |
+| portada-modelo-*, portada-movil-* | (foto de la modelo de la demo anterior: pendiente de copiar y anotar) | | |
+| galeria-1 (recogido) | pendiente | | |
+| galeria-2 (ondas suaves) | pendiente | | |
+| galeria-3 (color / balayage) | pendiente | | |
+| galeria-4 (corte) | pendiente | | |
+| galeria-5 (tijeras y peine) | pendiente | | |
+| galeria-6 (secado) | pendiente | | |
+| galeria-7 (interior de salón luminoso) | pendiente | | |
+| galeria-8 (detalle de trenza) | pendiente | | |
 
-Para cambiar a fotos reales de stock: coloca los originales en `originales/<sector>/` con los mismos nombres, ejecuta `node tools/procesar-imagenes.mjs` y registra aquí cada foto (archivo, autor, URL, licencia).
-
-Nombres y tamaños esperados (WebP):
-- `hero.webp` 1200×1500 (≤150 KB) y `hero-640.webp` 640×800
-- `servicio-N.webp` 900×1125 y `servicio-N-480.webp` 480×600 (≤90 KB)
-- `galeria-N.webp` 900×1125 y `galeria-N-480.webp` 480×600 (≤90 KB)
+Solo Pexels o Unsplash (licencia libre para uso comercial), sin maniquíes de ningún negocio, sin texto ni logotipos.

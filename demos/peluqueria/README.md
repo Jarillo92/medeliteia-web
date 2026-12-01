@@ -1,16 +1,9 @@
-# Demo de web para peluquerías y centros de belleza
+# Demo de web para peluquerías (MedElite IA)
 
-Sitio estático independiente (HTML + CSS + JS, sin build ni dependencias). No forma parte del build de medeliteia.com.
+Página estática (HTML + CSS + JS, sin build). Se publica dentro de medeliteia.com en `/demo-peluquerias/`:
+`npm run build` copia esta carpeta a `dist/demo-peluquerias` (sin `tools/` ni `originales/`) con `scripts/copiar-demos.mjs`.
 
-## Publicarlo en un subdominio (Netlify o Vercel como sitio aparte)
-- Repositorio: este; rama `demo-peluquerias` (o `main` cuando se fusione).
-- **Base directory / Root directory:** `demos/peluqueria`
-- **Build command:** vacío. **Publish directory:** `.` (Netlify lo toma de `netlify.toml`).
-- Después, en el panel del sitio añade el dominio `peluqueria.medeliteia.com` y crea el registro DNS (CNAME) que indique el proveedor.
-
-## Uso
-- `?c=Nombre` nombre del negocio (máx. 60 caracteres, sin `< >`). Ej.: `/?c=Peluquería%20Marta`
-- `?s=peluqueria|belleza` sector (por defecto `peluqueria`).
-- `CONFIG.demo` (en el script de `index.html`): `true` demo de MedElite IA; `false` web real del salón (rellena `CONFIG.salon` y, opcional, `CONFIG.privacyUrl`).
-- `CONFIG.bookingWebhook`: URL opcional que recibe un POST JSON `{salon, servicio, fecha, hora, nombre, telefono, origen:"web"}` por cada reserva.
-- La disponibilidad del reservador es simulada. Las imágenes son placeholders: ver `assets/img/CREDITS.md`.
+- `?c=Nombre` pone el nombre del negocio (máx. 60 caracteres).
+- `CONFIG` (script de `index.html`): `demo: true` = CTA a MedElite IA y franja «Demo creada por MedElite IA»; `demo: false` = CTA y reserva al WhatsApp del salón (`CONFIG.salon`) y sin franja.
+- `CONFIG.bookingWebhook`: URL opcional que recibe un POST JSON por reserva (`salon, servicio, fecha, hora, nombre, telefono, origen`).
+- Fotos de la galería: pon los originales en `originales/` (fuera de git) como `galeria-1..8.jpg` y ejecuta `cd tools && npm install && npm run imagenes`. Créditos en `assets/img/CREDITS.md`.
