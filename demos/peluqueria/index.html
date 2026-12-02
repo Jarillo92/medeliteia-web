@@ -663,7 +663,7 @@ footer .redes a:hover,footer .redes button:hover{color:var(--oro)}
 <a class="flota" data-wa href="#cita" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <dialog id="visor" aria-label="Foto ampliada">
-  <figure><img alt="" width="800" height="1067"><figcaption aria-live="polite"></figcaption></figure>
+  <figure><img alt="" width="800" height="1067" hidden><figcaption aria-live="polite"></figcaption></figure>
   <button class="lb lb-x" type="button" data-lb="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button class="lb lb-a" type="button" data-lb="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <button class="lb lb-s" type="button" data-lb="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -1133,7 +1133,7 @@ const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp",
       i = (n + photos.length) % photos.length;
       const alt = $("img", photos[i]).alt;
       const big = $("img", dlg);
-      big.src = photos[i].href; big.alt = alt;
+      big.src = photos[i].href; big.alt = alt; big.hidden = false;
       $("figcaption", dlg).textContent = `${alt} (${i + 1} de ${photos.length})`;
     };
     photos.forEach((a, n) => a.addEventListener("click", e => {
