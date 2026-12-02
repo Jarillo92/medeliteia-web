@@ -1019,6 +1019,44 @@ const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp",
     if (!priv.closest("label").hidden && !priv.checked) return fail("Acepta la política de privacidad para continuar.", priv);
     confirmBooking(n, p);
   });
+  /* ---- Añadir a mi calendario (.ics generado en el navegador) ---- */
+  const icsEscape = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const icsFold = line => { /* líneas de 75 octetos como máximo (RFC 5545) */
+    const enc = new TextEncoder(); let out = "", cur = "", bytes = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (bytes + b > 75) { out += cur + "\r\n"; cur = " "; bytes = 1; }
+      cur += ch; bytes += b;
+    }
+    return out + cur;
+  };
+  const VTIMEZONE_MADRID = ["BEGIN:VTIMEZONE", "TZID:Europe/Madrid",
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+    "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD", "END:VTIMEZONE"];
+  const buildIcs = ({ servicio, fecha, hora, cliente }) => {
+    const [y, mo, d] = fecha.split("-").map(Number), [hh, mm] = hora.split(":").map(Number);
+    const pad = n => String(n).padStart(2, "0");
+    const local = dt => `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00`;
+    const ini = new Date(Date.UTC(y, mo - 1, d, hh, mm)), fin = new Date(Date.UTC(y, mo - 1, d, hh, mm + CONFIG.slotMinutes));
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const tz = CONFIG.timeZone;
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MedElite IA//Demo peluqueria//ES", "CALSCALE:GREGORIAN",
+      ...(tz === "Europe/Madrid" ? VTIMEZONE_MADRID : []),
+      "BEGIN:VEVENT", `UID:${Date.now()}-${Math.random().toString(36).slice(2, 10)}@demo-peluqueria`, `DTSTAMP:${stamp}`,
+      `DTSTART;TZID=${tz}:${local(ini)}`, `DTEND;TZID=${tz}:${local(fin)}`,
+      `SUMMARY:${icsEscape(`${servicio} · ${name}${DEMO ? " (Demo)" : ""}`)}`,
+      `DESCRIPTION:${icsEscape(DEMO ? "Reserva de prueba de la demo de MedElite IA. No es una cita real." : `Cita a nombre de ${cliente}.`)}`,
+      ...(!DEMO && CONFIG.salon.address ? [`LOCATION:${icsEscape(CONFIG.salon.address)}`] : []),
+      "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:Recordatorio de tu cita", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"];
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+  };
+  const descargarIcs = datos => {
+    const url = URL.createObjectURL(new Blob([buildIcs(datos)], { type: "text/calendar;charset=utf-8" }));
+    const a = el("a"); a.href = url; a.download = "cita.ics"; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  };
+
   const confirmBooking = (n, p) => {
     const data = { salon: name, servicio: st.svc.name, fecha: st.date, hora: st.time, nombre: n, telefono: p, origen: "web" };
     if (CONFIG.bookingWebhook) {
@@ -1028,10 +1066,13 @@ const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp",
     const again = el("button", "Hacer otra reserva", "btn btn-2"); again.type = "button";
     again.addEventListener("click", () => { Object.assign(st, { svc: null, date: null, time: null }); form.reset(); renderServices(); done.hidden = true; form.hidden = false; go(1); });
     const box = el("div", "", "botones");
+    const ics = el("button", "Añadir a mi calendario", "btn btn-2"); ics.type = "button";
+    const datosIcs = { servicio: st.svc.name, fecha: st.date, hora: st.time, cliente: n };
+    ics.addEventListener("click", () => descargarIcs(datosIcs));
     if (DEMO) {
       const cta = el("a", "Quiero esto para mi negocio", "btn btn-1");
       cta.href = waLink(waNumber, `${hello}. Reserva de prueba: ${st.svc.name}, ${when}.`); cta.target = "_blank"; cta.rel = "noopener";
-      box.append(cta, again);
+      box.append(cta, ics, again);
       done.replaceChildren(el("h3", "¡Reserva de prueba hecha!"),
         el("p", "Así la vería tu clienta. En tu web real, la reserva te llegaría por WhatsApp y a tu agenda."),
         el("p", `${st.svc.name} · ${when}`, "ayuda"), box);
@@ -1039,7 +1080,7 @@ const TEAM = [];    // { name: "…", role: "…", photo: "assets/img/….webp",
       const text = `Hola, quiero reservar ${st.svc.name} el ${longDate(st.date)} a las ${st.time}. Me llamo ${n} (${p}).`;
       const url = waLink(waNumber, text);
       const cta = el("a", "Abrir WhatsApp", "btn btn-1"); cta.href = url; cta.target = "_blank"; cta.rel = "noopener";
-      box.append(cta, again);
+      box.append(cta, ics, again);
       done.replaceChildren(el("h3", "¡Casi listo!"),
         el("p", "Hemos abierto WhatsApp con tu reserva preparada. Envíanos el mensaje para confirmarla. Si no se ha abierto, pulsa el botón."),
         el("p", `${st.svc.name} · ${when}`, "ayuda"), box);
