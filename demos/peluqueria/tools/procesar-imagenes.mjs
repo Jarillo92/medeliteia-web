@@ -15,6 +15,16 @@ const EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff']
 const TAMANOS = [[440, 587], [800, 1067]];
 const MAX_KB = 90;
 
+// Correcciones por foto: recortes previos (región en píxeles del original) y ajustes de luz
+const RECORTES = { 6: { left: 640, top: 60, width: 800, height: 1067 } };   // secado: encuadra el secador y deja fuera la marca del cepillo
+const AJUSTES = { 7: { brightness: 1.35, gamma: 1.5 } };                     // interior muy oscuro: se aclara
+const preparar = (origen, n) => {
+  let img = sharp(origen).rotate();
+  if (RECORTES[n]) img = img.extract(RECORTES[n]);
+  if (AJUSTES[n]) img = img.gamma(AJUSTES[n].gamma).modulate({ brightness: AJUSTES[n].brightness });
+  return img;
+};
+
 const ficheros = await readdir(origenes).catch(() => []);
 let hechas = 0, avisos = 0;
 const faltan = [];
@@ -28,7 +38,7 @@ for (let n = 1; n <= 8; n++) {
   for (const [w, h] of TAMANOS) {
     let buf, q = 82;
     for (; q >= 40; q -= 6) {
-      buf = await sharp(origen).rotate().resize(w, h, { fit: 'cover', position: 'attention' }).webp({ quality: q, effort: 6 }).toBuffer();
+      buf = await preparar(origen, n).resize(w, h, { fit: 'cover', position: 'attention' }).webp({ quality: q, effort: 6 }).toBuffer();
       if (buf.length <= MAX_KB * 1024) break;
     }
     if (buf.length > MAX_KB * 1024) { console.warn(`⚠ galeria-${n}-${w}: ${(buf.length / 1024).toFixed(0)} KB supera ${MAX_KB} KB con calidad 40`); avisos++; }
