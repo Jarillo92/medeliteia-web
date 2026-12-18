@@ -6,6 +6,8 @@ export const DEMO_LABEL = 'Reservar demo gratuita';
 export const WHATSAPP_NUMBER_LABEL = '+34 694 26 24 25';
 export const CONTACT_EMAIL = 'info@medeliteia.com';
 export const WHATSAPP_URL = 'https://wa.me/34694262425';
+// Mismo número, para enlaces de llamada (tel:). Lo usa la landing de veterinarias.
+export const PHONE_TEL = 'tel:+34694262425';
 
 // Cambiar a true cuando el agente de IA atienda el número de WhatsApp de la web.
 // Muestra el botón "Pruébalo tú mismo: escríbele a nuestro asistente".

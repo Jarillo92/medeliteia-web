@@ -6,6 +6,8 @@ export default {
     // Las landings tienen su propio CSS (tailwind.landing.config.js): así el de la home no cambia
     "!./src/landing/**",
     "!./src/landings/**",
+    // La landing de veterinarias también tiene su propio CSS (tailwind.vet.config.js)
+    "!./src/components/vet/**",
   ],
   theme: {
     extend: {

@@ -43,6 +43,14 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
+      "source": "/clinicas-veterinarias",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/clinicas-veterinarias/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
       "source": "/demo-peluquerias/",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
