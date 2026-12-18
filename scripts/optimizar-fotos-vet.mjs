@@ -9,7 +9,7 @@ if (!heroSrc || !perroSrc) throw new Error('Uso: node scripts/optimizar-fotos-ve
 // Baja la calidad hasta que el archivo cabe en el presupuesto (bytes)
 async function build(src, out, width, maxBytes) {
   for (let q = 78; q >= 8; q -= 4) {
-    await sharp(src).resize({ width }).webp({ quality: q, effort: 6 }).toFile(out);
+    await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: q, effort: 6 }).toFile(out);
     const size = statSync(out).size;
     if (size <= maxBytes) {
       console.log(`${out}: ${width}px, calidad ${q}, ${(size / 1024).toFixed(1)} KB`);
@@ -19,5 +19,5 @@ async function build(src, out, width, maxBytes) {
   throw new Error(`${out} no cabe en ${maxBytes} bytes`);
 }
 
-await build(heroSrc, 'src/assets/vet/hero.webp', 800, 80 * 1024);
+await build(heroSrc, 'src/assets/vet/hero.webp', 1400, 110 * 1024);
 await build(perroSrc, 'src/assets/vet/perro.webp', 900, 70 * 1024);

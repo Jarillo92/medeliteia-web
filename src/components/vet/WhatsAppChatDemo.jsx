@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { PHONE_TEL } from '../../config'
 import { SCENARIOS } from './chatScript'
 import { PawMark, PhoneIcon } from './illustrations'
-import { SectionTitle } from './ui'
+import { GiantWord, SectionTitle } from './ui'
 
 const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fill = (text, name) => text.replaceAll('{nombre}', name);
@@ -81,17 +81,18 @@ function WhatsAppChatDemo({ name }) {
   };
 
   return (
-    <section id="asistente" aria-labelledby="asistente-titulo" className="relative overflow-x-clip bg-crema-deep py-16 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:gap-16">
+    <section id="asistente" aria-labelledby="asistente-titulo" className="relative z-50 bg-arena pb-24 pt-16 sm:pt-24">
+      <GiantWord dir={1} size={17}>Asistente</GiantWord>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div className="max-w-xl">
-          <SectionTitle id="asistente-titulo" className="text-bosque">
+          <SectionTitle id="asistente-titulo" className="text-petroleo">
             Tu asistente contesta por ti, a cualquier hora
           </SectionTitle>
-          <p className="mt-4 text-lg leading-relaxed text-bosque-soft">
+          <p className="mt-4 text-lg leading-relaxed text-texto">
             Responde dudas, propone hueco y recuerda la cita, también de noche y en fin de semana. Mira cómo lo haría en {name}.
           </p>
 
-          <div role="tablist" aria-label="Escenarios del chat de ejemplo" className="mt-7 inline-flex rounded-full bg-salvia p-1">
+          <div role="tablist" aria-label="Escenarios del chat de ejemplo" className="mt-7 inline-flex rounded-[10px] bg-white p-1 shadow-tarjeta">
             {SCENARIOS.map((s, i) => (
               <button
                 key={s.id}
@@ -101,56 +102,56 @@ function WhatsAppChatDemo({ name }) {
                 aria-selected={tab === i}
                 aria-controls="chat-panel"
                 onClick={() => selectTab(i)}
-                className={`min-h-[3rem] rounded-full px-5 text-[15px] font-semibold transition duration-150 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bosque ${
-                  tab === i ? 'bg-bosque text-crema shadow-tarjeta' : 'text-bosque hover:bg-salvia-deep'
+                className={`min-h-[3rem] rounded-lg px-5 text-[13px] font-medium uppercase tracking-[0.08em] transition duration-150 active:scale-[0.98] motion-reduce:transition-none ${
+                  tab === i ? 'bg-petroleo text-white' : 'text-petroleo hover:bg-arena'
                 }`}
               >
                 {s.label}
               </button>
             ))}
           </div>
-          <p className="mt-4 text-sm text-bosque-soft">Simulación. Precios y horarios de ejemplo.</p>
+          <p className="mt-4 text-sm text-texto">Simulación. Precios y horarios de ejemplo.</p>
         </div>
 
         <div ref={rootRef} className="mx-auto w-full max-w-[340px]" id="chat-panel" role="tabpanel" aria-labelledby={`tab-${scenario.id}`}>
           {/* Marco de móvil propio. Altura fija: la conversación no empuja el resto de la página */}
-          <div className="overflow-hidden rounded-[2.25rem] border-[10px] border-bosque bg-bosque shadow-suave">
-            <div className="flex items-center gap-3 bg-bosque px-3 pb-3 pt-2 text-crema">
-              <PawMark className="h-9 w-9 shrink-0" />
+          <div data-float="" className="vet-float overflow-hidden rounded-[2.25rem] border-[10px] border-petroleo bg-petroleo shadow-suave">
+            <div className="flex items-center gap-3 bg-petroleo px-3 pb-3 pt-2 text-white">
+              <PawMark className="h-9 w-9 shrink-0" bg="#26D0E3" color="#0B3A4A" />
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-semibold leading-tight">{name}</p>
-                <p className="text-xs leading-tight text-salvia">Simulación de cómo contestaría tu asistente</p>
+                <p className="text-xs leading-tight text-arena">Simulación de cómo contestaría tu asistente</p>
               </div>
             </div>
 
-            <div ref={listRef} aria-hidden="true" className="flex h-[26rem] flex-col gap-2 overflow-y-auto rounded-t-2xl bg-crema-deep px-3 py-3 sm:h-[28rem]">
+            <div ref={listRef} aria-hidden="true" className="flex h-[26rem] flex-col gap-2 overflow-y-auto rounded-t-2xl bg-arena px-3 py-3 sm:h-[28rem]">
               {messages.slice(0, shown).map((m, i) => (
                 <div key={`${scenario.id}-${i}`} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'} ${phase === 'playing' ? 'vet-pop' : ''}`}>
-                  <div className={`max-w-[86%] rounded-2xl px-3 py-2 text-[14px] leading-snug text-bosque shadow-sm [overflow-wrap:anywhere] ${m.from === 'user' ? 'rounded-br-md bg-burbuja' : 'rounded-bl-md bg-white'}`}>
+                  <div className={`max-w-[86%] rounded-2xl px-3 py-2 text-[14px] leading-snug text-petroleo shadow-sm [overflow-wrap:anywhere] ${m.from === 'user' ? 'rounded-br-md bg-burbuja' : 'rounded-bl-md bg-white'}`}>
                     <p>{fill(m.text, name)}</p>
-                    <p className="mt-1 text-right text-[11px] text-bosque-soft">{m.time}</p>
+                    <p className="mt-1 text-right text-[11px] text-texto">{m.time}</p>
                   </div>
                 </div>
               ))}
               {typing && (
                 <div className="flex justify-start vet-pop">
                   <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm">
-                    <span className="vet-dot h-2 w-2 rounded-full bg-bosque-soft" />
-                    <span className="vet-dot h-2 w-2 rounded-full bg-bosque-soft [animation-delay:150ms]" />
-                    <span className="vet-dot h-2 w-2 rounded-full bg-bosque-soft [animation-delay:300ms]" />
+                    <span className="vet-dot h-2 w-2 rounded-full bg-texto" />
+                    <span className="vet-dot h-2 w-2 rounded-full bg-texto [animation-delay:150ms]" />
+                    <span className="vet-dot h-2 w-2 rounded-full bg-texto [animation-delay:300ms]" />
                   </div>
                 </div>
               )}
             </div>
 
             {/* Pie del teléfono, misma altura en los dos escenarios */}
-            <div className="flex h-16 items-center bg-crema-deep px-3 pb-2">
+            <div className="flex h-16 items-center bg-arena px-3 pb-2">
               {scenario.callFooter ? (
-                <a href={PHONE_TEL} className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-full bg-terracota text-[15px] font-semibold text-white transition duration-150 hover:bg-terracota-dark active:scale-[0.98] motion-reduce:transition-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bosque">
+                <a href={PHONE_TEL} className="inline-flex min-h-[3rem] w-full items-center justify-center gap-2 rounded-[10px] bg-coral text-[14px] font-medium uppercase tracking-[0.08em] text-white transition duration-150 active:scale-[0.98] motion-reduce:transition-none">
                   <PhoneIcon /> Llamar a urgencias
                 </a>
               ) : (
-                <div aria-hidden="true" className="flex h-12 w-full items-center rounded-full bg-white px-4 text-sm text-bosque-soft">
+                <div aria-hidden="true" className="flex h-12 w-full items-center rounded-full bg-white px-4 text-sm text-texto">
                   Escribe un mensaje
                 </div>
               )}
@@ -162,7 +163,7 @@ function WhatsAppChatDemo({ name }) {
               <button
                 type="button"
                 onClick={() => setPlayKey((k) => k + 1)}
-                className="inline-flex min-h-[3rem] items-center rounded-full px-5 text-[15px] font-semibold text-bosque underline decoration-bosque/40 underline-offset-4 transition duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bosque"
+                className="inline-flex min-h-[3rem] items-center rounded-[10px] px-5 text-[13px] font-medium uppercase tracking-[0.08em] text-petroleo underline decoration-petroleo/40 underline-offset-4 transition duration-150 active:scale-[0.98]"
               >
                 Ver otra vez
               </button>
