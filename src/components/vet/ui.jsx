@@ -35,7 +35,7 @@ export function SectionTitle({ id, children, className = '' }) {
 }
 
 // Palabra gigante de fondo (solo escritorio, solo contorno). Va dentro de la sección de abajo, pegada a su borde superior:
-// la sección de arriba (z-index mayor) la tapa en parte. El hook la desplaza en horizontal con el scroll (dir = 1 o -1).
+// la sección de arriba (z-index mayor) tapa solo su borde superior (≈16 %): la palabra se lee entera. La sección de abajo deja hueco con lg:pt-[…vw]. El hook la desplaza en horizontal con el scroll (dir = 1 o -1).
 export function GiantWord({ children, dir = 1, size = 16, color = '#9C8650' }) {
   return (
     <span
@@ -43,7 +43,7 @@ export function GiantWord({ children, dir = 1, size = 16, color = '#9C8650' }) {
       data-word=""
       data-dir={dir}
       className="vet-word pointer-events-none absolute inset-x-0 z-0 hidden select-none whitespace-nowrap text-center uppercase leading-none lg:block"
-      style={{ fontSize: `${size}vw`, top: '-0.5em', color: 'transparent', WebkitTextStroke: `2px ${color}` }}
+      style={{ fontSize: `${size}vw`, top: '-0.16em', color: 'transparent', WebkitTextStroke: `2px ${color}` }}
     >
       {children}
     </span>

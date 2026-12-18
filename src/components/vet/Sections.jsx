@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FAQ, HOURS, REVIEWS, SERVICES, STEPS, TEAM } from './vetData'
 import { ArrowIcon, ChatIcon, ClockIcon, Edge, PawMark, PhoneIcon, PinIcon, MapDrawing, QuoteMark, Seal, ServiceArt, TeamSilhouette } from './illustrations'
 import { BTN_BLANCO, BTN_CITA, ExampleTag, GiantWord, Reveal, SectionTitle } from './ui'
@@ -37,7 +38,7 @@ export function Urgency() {
 // 6. Servicios (sección petróleo, tarjetas con la parte superior en arco)
 export function Services() {
   return (
-    <section id="servicios" aria-labelledby="servicios-titulo" className="vet-dark relative z-[45] bg-petroleo pb-24 pt-20 text-white sm:pt-28">
+    <section id="servicios" aria-labelledby="servicios-titulo" className="vet-dark relative z-[45] bg-petroleo pb-24 pt-20 text-white sm:pt-28 lg:pt-[14vw]">
       <GiantWord dir={-1} size={15}>Servicios</GiantWord>
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <SectionTitle id="servicios-titulo" className="max-w-3xl">Cuidamos de ellos como de uno más</SectionTitle>
@@ -73,8 +74,8 @@ export function Services() {
 // 7. Cómo pedir cita (sección blanca)
 export function HowTo() {
   return (
-    <section id="como-pedir-cita" aria-labelledby="pasos-titulo" className="relative z-40 bg-white pb-24 pt-24 text-texto sm:pt-32">
-      <GiantWord dir={1} size={18} color="rgba(11,58,74,0.22)">Cita</GiantWord>
+    <section id="como-pedir-cita" aria-labelledby="pasos-titulo" className="relative z-40 bg-white pb-24 pt-24 text-texto sm:pt-32 lg:pt-[16.5vw]">
+      <GiantWord dir={1} size={18} color="rgba(11,58,74,0.4)">Cita</GiantWord>
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex items-center justify-between gap-6">
           <SectionTitle id="pasos-titulo" className="text-petroleo">Cómo pedir cita</SectionTitle>
@@ -98,7 +99,7 @@ export function HowTo() {
 // 8. Equipo (siluetas, sin nombres). El borde superior rasgado es el de la sección de arriba
 export function Team() {
   return (
-    <section id="equipo" aria-labelledby="equipo-titulo" className="relative z-[35] bg-arena pb-24 pt-24 text-texto sm:pt-32">
+    <section id="equipo" aria-labelledby="equipo-titulo" className="relative z-[35] bg-arena pb-24 pt-24 text-texto sm:pt-32 lg:pt-[16.5vw]">
       <GiantWord dir={-1} size={18}>Equipo</GiantWord>
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-center gap-3">
@@ -127,28 +128,44 @@ export function Team() {
   );
 }
 
-// 9. Reseñas de EJEMPLO (inventadas, etiquetadas como tales). Sin estrellas, notas, cifras, Google, premios ni el nombre de la clínica
+// 9. Reseñas de EJEMPLO (inventadas, etiquetadas como tales). Una a una, con flechas. Sin estrellas, notas, cifras, Google, premios ni el nombre de la clínica
 export function Reviews() {
+  const [i, setI] = useState(0);
+  const go = (d) => setI((v) => (v + d + REVIEWS.length) % REVIEWS.length);
   return (
-    <section aria-labelledby="resenas-titulo" className="relative z-30 bg-white pb-24 pt-20 sm:pt-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionTitle id="resenas-titulo" className="max-w-2xl text-petroleo">Lo que dicen las familias</SectionTitle>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {REVIEWS.map((r, i) => (
-            <Reveal as="li" key={r.author} delay={i * 80}>
-              <figure className="flex h-full flex-col rounded-3xl bg-arena p-7">
-                <Reveal kind="quote" delay={i * 80 + 120} className="inline-block self-start">
-                  <QuoteMark className="h-14 w-14" />
-                </Reveal>
-                <blockquote className="mt-3 flex-1 text-[17px] leading-relaxed text-texto">{r.text}</blockquote>
-                <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[15px] font-bold text-petroleo">{r.author}</span>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-petroleo">Reseña de ejemplo</span>
-                </figcaption>
-              </figure>
-            </Reveal>
+    <section aria-labelledby="resenas-titulo" className="relative z-30 bg-white pb-24 text-center">
+      {/* Banda de foto con borde rasgado y comillas grandes que lo cruzan */}
+      <div className="relative h-40 overflow-hidden bg-petroleo sm:h-56">
+        <img src={perroUrl} alt="" aria-hidden="true" width="900" height="1350" loading="lazy" decoding="async" className="h-full w-full object-cover [object-position:50%_58%]" />
+        <div className="absolute inset-0 bg-petroleo/60" aria-hidden="true" />
+        <Edge kind="torn" flip className="text-white" />
+      </div>
+      <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
+        <Reveal kind="quote" className="absolute -top-14 left-3 sm:-top-20 sm:left-0">
+          <QuoteMark outline className="h-24 w-24 sm:h-32 sm:w-32" />
+        </Reveal>
+        <SectionTitle id="resenas-titulo" className="pt-16 text-petroleo sm:pt-12">Lo que dicen las familias</SectionTitle>
+        {/* Todas las reseñas ocupan la misma celda: la altura es la de la más larga y no hay saltos al cambiar */}
+        <div className="mt-8 grid" aria-live="polite">
+          {REVIEWS.map((r, n) => (
+            <figure key={r.author} aria-hidden={n !== i} className={`[grid-area:1/1] transition-opacity duration-300 motion-reduce:transition-none ${n === i ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+              <blockquote className="mx-auto max-w-2xl text-[clamp(1.05rem,1.2vw+0.8rem,1.3rem)] leading-relaxed text-texto">{r.text}</blockquote>
+              <figcaption className="mt-5">
+                <span className="vet-h block text-[1.9rem] text-petroleo">{r.author}</span>
+                <span className="mt-2 inline-block rounded-full bg-arena px-3 py-1 text-xs font-bold uppercase tracking-wide text-petroleo">Reseña de ejemplo</span>
+              </figcaption>
+            </figure>
           ))}
-        </ul>
+        </div>
+        <div className="mt-8 flex items-center justify-center gap-5">
+          <button type="button" onClick={() => go(-1)} aria-label="Reseña anterior" className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-petroleo text-petroleo transition-transform duration-150 active:scale-[0.96]">
+            <ArrowIcon className="h-6 w-6 rotate-180" />
+          </button>
+          <span className="text-sm font-bold text-petroleo" aria-hidden="true">{i + 1} / {REVIEWS.length}</span>
+          <button type="button" onClick={() => go(1)} aria-label="Reseña siguiente" className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-petroleo text-petroleo transition-transform duration-150 active:scale-[0.96]">
+            <ArrowIcon className="h-6 w-6" />
+          </button>
+        </div>
         <p className="mt-6 text-[15px] text-texto">Aquí irán las reseñas reales de tu clínica.</p>
       </div>
       <Edge className="text-white" />

@@ -223,10 +223,13 @@ export function Edge({ kind = 'wave', flip = false, className = '' }) {
 }
 
 // Comillas grandes doradas (reseñas)
-export function QuoteMark({ className = 'h-20 w-20' }) {
+export function QuoteMark({ className = 'h-20 w-20', outline = false }) {
+  const d = 'M9.6 4C5.1 5.4 2 9.6 2 14.7V21h8.6v-8.4H6.4c.1-2.9 1.6-5 4.2-6.4L9.6 4zm11.4 0c-4.5 1.4-7.6 5.6-7.6 10.7V21H22v-8.4h-4.2c.1-2.9 1.6-5 4.2-6.4L21 4z';
   return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="#9C8650">
-      <path d="M9.6 4C5.1 5.4 2 9.6 2 14.7V21h8.6v-8.4H6.4c.1-2.9 1.6-5 4.2-6.4L9.6 4zm11.4 0c-4.5 1.4-7.6 5.6-7.6 10.7V21H22v-8.4h-4.2c.1-2.9 1.6-5 4.2-6.4L21 4z" />
+    <svg className={className} viewBox="0 0 26 25" aria-hidden="true" focusable="false">
+      {/* outline: copia solo con contorno desplazada, como en la referencia */}
+      {outline && <path d={d} transform="translate(2 2)" fill="none" stroke="#0B3A4A" strokeWidth="0.6" />}
+      <path d={d} fill="#9C8650" />
     </svg>
   );
 }
