@@ -5,8 +5,8 @@ export const NAME_MAX = 60;
 export const NAME_FALLBACK = 'tu clínica veterinaria';
 
 // URLSearchParams ya decodifica tildes (%C3%A1) y espacios (+ o %20)
-export function readName(search) {
-  const raw = new URLSearchParams(search).get('c');
+function readParam(search, key, max) {
+  const raw = new URLSearchParams(search).get(key);
   if (!raw) return null;
   const clean = Array.from(raw)
     .filter((ch) => ch.charCodeAt(0) > 31 && ch !== '\u007F' && ch !== '\uFFFD' && ch !== '<' && ch !== '>')
@@ -14,9 +14,15 @@ export function readName(search) {
     .replace(/\s+/g, ' ')
     .trim();
   // Por caracteres (no unidades UTF-16) para no partir emojis ni tildes compuestas
-  const short = Array.from(clean).slice(0, NAME_MAX).join('').trim();
+  const short = Array.from(clean).slice(0, max).join('').trim();
   return short || null;
 }
+
+export const readName = (search) => readParam(search, 'c', NAME_MAX);
+
+// ?m= : dirección o ciudad opcional para el mapa de Google (máx. 100 caracteres, siempre texto)
+export const PLACE_MAX = 100;
+export const readPlace = (search) => readParam(search, 'm', PLACE_MAX);
 
 const subscribe = () => () => {};
 const getSearch = () => window.location.search;
@@ -29,7 +35,7 @@ const getServerSearch = () => '';
 export function useClinicName() {
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
   const custom = readName(search);
-  return { name: custom || NAME_FALLBACK, custom: Boolean(custom) };
+  return { name: custom || NAME_FALLBACK, custom: Boolean(custom), place: readPlace(search) };
 }
 
 // Enlace de WhatsApp (número de src/config.js) con el texto de la demo

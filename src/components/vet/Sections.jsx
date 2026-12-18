@@ -1,4 +1,4 @@
-import { FAQ, HOURS, SERVICES, STEPS, TEAM } from './vetData'
+import { FAQ, HOURS, REVIEWS, SERVICES, STEPS, TEAM } from './vetData'
 import { ArrowIcon, ChatIcon, ClockIcon, Edge, PawMark, PhoneIcon, PinIcon, MapDrawing, QuoteMark, Seal, ServiceArt, TeamSilhouette } from './illustrations'
 import { BTN_BLANCO, BTN_CITA, ExampleTag, GiantWord, Reveal, SectionTitle } from './ui'
 import { PHONE_TEL } from '../../config'
@@ -127,18 +127,29 @@ export function Team() {
   );
 }
 
-// 9. Reseñas: comillas doradas y un hueco. Nada de estrellas, valoraciones ni cifras inventadas
+// 9. Reseñas de EJEMPLO (inventadas, etiquetadas como tales). Sin estrellas, notas, cifras, Google, premios ni el nombre de la clínica
 export function Reviews() {
   return (
     <section aria-labelledby="resenas-titulo" className="relative z-30 bg-white pb-24 pt-20 sm:pt-28">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <h2 id="resenas-titulo" className="sr-only">Reseñas</h2>
-        <Reveal kind="quote" className="inline-block">
-          <QuoteMark className="mx-auto h-20 w-20 sm:h-28 sm:w-28" />
-        </Reveal>
-        <Reveal delay={80} className="mt-4 rounded-[1.75rem] border-2 border-dashed border-dorado px-6 py-12">
-          <p className="vet-h text-[clamp(1.5rem,3.4vw+0.4rem,2.4rem)] text-petroleo">Aquí irán tus reseñas reales de Google</p>
-        </Reveal>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionTitle id="resenas-titulo" className="max-w-2xl text-petroleo">Lo que dicen las familias</SectionTitle>
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {REVIEWS.map((r, i) => (
+            <Reveal as="li" key={r.author} delay={i * 80}>
+              <figure className="flex h-full flex-col rounded-3xl bg-arena p-7">
+                <Reveal kind="quote" delay={i * 80 + 120} className="inline-block self-start">
+                  <QuoteMark className="h-14 w-14" />
+                </Reveal>
+                <blockquote className="mt-3 flex-1 text-[17px] leading-relaxed text-texto">{r.text}</blockquote>
+                <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[15px] font-bold text-petroleo">{r.author}</span>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-petroleo">Reseña de ejemplo</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="mt-6 text-[15px] text-texto">Aquí irán las reseñas reales de tu clínica.</p>
       </div>
       <Edge className="text-white" />
     </section>
@@ -146,26 +157,48 @@ export function Reviews() {
 }
 
 // 10. Horario y contacto (sin mapa incrustado)
-export function Hours() {
+export function Hours({ name, custom, place }) {
+  // Con ?m= hay mapa de Google (nombre de ?c= + dirección). Todo el texto va codificado y se muestra siempre como texto
+  const query = encodeURIComponent([custom ? name : '', place].filter(Boolean).join(' '));
+  const mapSrc = `https://www.google.com/maps?q=${query}&output=embed`;
+  const routeHref = `https://www.google.com/maps/search/?api=1&query=${query}`;
   return (
     <section id="horario" aria-labelledby="horario-titulo" className="vet-dark relative z-[25] bg-petroleo px-4 pb-24 pt-20 text-white sm:px-6 sm:pt-28">
       <div className="mx-auto max-w-6xl rounded-[2rem] border border-arena/30 p-5 sm:p-8">
         <div className="grid gap-8 md:grid-cols-2 md:items-center">
           <Reveal className="rounded-3xl bg-white p-4 text-texto">
             <div className="h-56 overflow-hidden rounded-2xl sm:h-64">
-              <MapDrawing />
+              {place ? (
+                <iframe
+                  src={mapSrc}
+                  title={`Mapa de Google Maps con la ubicación de ${[custom ? name : '', place].filter(Boolean).join(', ')}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block h-full w-full border-0"
+                />
+              ) : (
+                <MapDrawing />
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-3 px-1 pb-1 pt-4">
-              <button
-                type="button"
-                aria-disabled="true"
-                title="Es una demo: aquí irá el mapa con la dirección real de tu clínica"
-                onClick={(e) => e.preventDefault()}
-                className="inline-flex min-h-[3rem] cursor-not-allowed items-center justify-center rounded-[10px] border-2 border-dashed border-petroleo/50 px-6 text-[14px] font-medium uppercase tracking-[0.08em] text-texto"
-              >
-                Cómo llegar
-              </button>
-              <p className="text-sm">Demo: aquí irá el mapa con tu dirección real.</p>
+              {place ? (
+                <a href={routeHref} target="_blank" rel="noopener noreferrer" className={BTN_CITA}>
+                  Cómo llegar
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    aria-disabled="true"
+                    title="Es una demo: aquí irá el mapa con la dirección real de tu clínica"
+                    onClick={(e) => e.preventDefault()}
+                    className="inline-flex min-h-[3rem] cursor-not-allowed items-center justify-center rounded-[10px] border-2 border-dashed border-petroleo/50 px-6 text-[14px] font-medium uppercase tracking-[0.08em] text-texto"
+                  >
+                    Cómo llegar
+                  </button>
+                  <p className="text-sm">Demo: aquí irá el mapa con tu dirección real.</p>
+                </>
+              )}
             </div>
           </Reveal>
           <div>
@@ -176,7 +209,7 @@ export function Hours() {
             <ul className="mt-6 space-y-5 text-[17px]">
               <Reveal as="li" className="flex items-start gap-3">
                 <PinIcon className="mt-0.5 h-6 w-6 shrink-0 text-turquesa" />
-                <span><span className="block text-sm font-bold uppercase tracking-wide text-dorado-claro">Dirección</span>Dirección de tu clínica</span>
+                <span><span className="block text-sm font-bold uppercase tracking-wide text-dorado-claro">Dirección</span>{place || 'Dirección de tu clínica'}</span>
               </Reveal>
               <Reveal as="li" delay={80} className="flex items-start gap-3">
                 <PhoneIcon className="mt-0.5 h-6 w-6 shrink-0 text-turquesa" />

@@ -44,3 +44,10 @@ export const FAQ = [
     a: 'Depende de su edad, de si es perro, gato u otro animal y de cómo vive, así que no hay una pauta igual para todos. En la consulta el veterinario revisa su historial y te dice qué le toca y cuándo.',
   },
 ];
+
+// Reseñas de EJEMPLO: inventadas y marcadas como tales en la tarjeta. Sin estrellas, notas, cifras ni nombre de clínica.
+export const REVIEWS = [
+  { text: 'Les escribí por WhatsApp un domingo y a la mañana siguiente ya tenía hueco. Un trato muy cercano.', author: 'Laura M. · dueña de Toby' },
+  { text: 'Me avisaron de la vacuna justo a tiempo. Se agradece que se acuerden por ti.', author: 'Carlos R. · dueño de Luna' },
+  { text: 'Pedir cita fue tan fácil como mandar un mensaje, y nos lo explicaron todo con calma.', author: 'Marta S. · dueña de Mishi' },
+];

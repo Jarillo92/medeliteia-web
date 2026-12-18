@@ -162,7 +162,7 @@ function VetFooter() {
  * Se prerenderiza en el build y se hidrata en el navegador. Entrada propia (vet.html): no comparte bundle con las demás landings.
  */
 function VetLanding() {
-  const { name, custom } = useClinicName();
+  const { name, custom, place } = useClinicName();
   const waHref = buildWaHref(WHATSAPP_URL, name, custom);
   useMotion();
 
@@ -183,7 +183,7 @@ function VetLanding() {
         <HowTo />
         <Team />
         <Reviews />
-        <Hours />
+        <Hours name={name} custom={custom} place={place} />
         <Faq />
         <FinalBlock name={name} waHref={waHref} />
       </main>
