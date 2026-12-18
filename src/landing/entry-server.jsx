@@ -4,6 +4,7 @@ import LandingPage from './LandingPage'
 import CalculatorPage from './calculator/CalculatorPage'
 import { SECTORS } from '../landings/sectors'
 import calculadora from '../landings/pages/calculadora'
+import VetLanding from '../components/vet/VetLanding'
 
 // Páginas generales (no son sector): por ruta
 export const PAGES = { [calculadora.slug]: calculadora };
@@ -15,6 +16,14 @@ export function render(slug) {
     return renderToString(
       <StrictMode>
         <CalculatorPage page={PAGES[slug]} />
+      </StrictMode>
+    );
+  }
+  // Veterinarias: landing propia (src/components/vet), con su entrada y su CSS aparte
+  if (SECTORS[slug]?.standalone === 'vet') {
+    return renderToString(
+      <StrictMode>
+        <VetLanding />
       </StrictMode>
     );
   }

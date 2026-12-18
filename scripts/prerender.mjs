@@ -77,6 +77,8 @@ function head(sector) {
     `<title>${t}</title>`,
     `<meta name="description" content="${d}" />`,
     `<meta name="author" content="MedElite IA" />`,
+    // Demos que simulan la web de una clínica (p. ej. veterinarias): no deben indexarse
+    ...(sector.meta.noindex ? [`<meta name="robots" content="noindex, follow" />`] : []),
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:title" content="${t}" />`,
     `<meta property="og:description" content="${d}" />`,
@@ -94,17 +96,23 @@ function head(sector) {
   ].join('\n    ');
 }
 
-const template = await readFile(resolve(dist, 'landing.html'), 'utf8');
-if (!template.includes('<!--landing-head-->') || !template.includes('<!--landing-html-->')) {
-  throw new Error('dist/landing.html no tiene los marcadores <!--landing-head--> y <!--landing-html-->');
+async function loadTemplate(file) {
+  const html = await readFile(resolve(dist, file), 'utf8');
+  if (!html.includes('<!--landing-head-->') || !html.includes('<!--landing-html-->')) {
+    throw new Error(`dist/${file} no tiene los marcadores <!--landing-head--> y <!--landing-html-->`);
+  }
+  return html;
 }
+const template = await loadTemplate('landing.html');
+// Landing de veterinarias: plantilla y bundle propios (vet.html, vite.vet.config.js)
+const vetTemplate = await loadTemplate('vet.html');
 
 const { render, SECTORS, PAGES } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
 for (const route of [...ROUTES, ...PAGE_ROUTES]) {
   const sector = SECTORS[route] || PAGES[route];
   if (!sector) throw new Error(`Falta src/landings/sectors (o pages) para /${route}`);
-  const html = template.replace('<!--landing-head-->', () => head(sector)).replace('<!--landing-html-->', () => render(route));
+  const html = (sector.standalone === 'vet' ? vetTemplate : template).replace('<!--landing-head-->', () => head(sector)).replace('<!--landing-html-->', () => render(route));
   const out = resolve(dist, route, 'index.html');
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
@@ -113,4 +121,5 @@ for (const route of [...ROUTES, ...PAGE_ROUTES]) {
 
 // La plantilla y el build de servidor son intermedios: no se publican
 await rm(resolve(dist, 'landing.html'));
+await rm(resolve(dist, 'vet.html'));
 await rm(ssrDir, { recursive: true, force: true });

@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fuentes servidas desde el propio proyecto: solo el subset latin y solo el rango de pesos usado */
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500 600;
+  src: url('../../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: #1f3d36; /* el rebote de scroll al final no enseña blanco */
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #fbf7f0;
+}
+::selection {
+  background: #1f3d36;
+  color: #fbf7f0;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Aparición suave al hacer scroll: solo opacity y transform */
+.vet-reveal {
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1), transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.vet-reveal.vet-pre {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Burbujas del chat y puntos de "escribiendo…" */
+.vet-pop {
+  animation: vet-pop 0.22s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes vet-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.vet-dot {
+  animation: vet-dot 1s ease-in-out infinite;
+}
+@keyframes vet-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* Preguntas frecuentes sin JavaScript: quita el marcador nativo en Firefox */
+.vet-faq summary::marker {
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vet-reveal { transition: none; }
+  .vet-reveal.vet-pre { opacity: 1; transform: none; }
+  .vet-pop, .vet-dot { animation: none; }
+}
